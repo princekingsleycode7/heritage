@@ -1,0 +1,47 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "african artisan hands sewing traditional fabric craft workshop"
+✅ Got 5 images
+{
+  "success": true,
+  "query": "african artisan hands sewing traditional fabric craft workshop",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/28d8a3b88124.jpg",
+      "caption": "",
+      "source": "Walensky",
+      "original_width": "1600px",
+      "original_height": "900px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a81eec010590.jpg",
+      "caption": "",
+      "source": "Rana's by Kshitija",
+      "original_width": "1280px",
+      "original_height": "714px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/42ad402840fc.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "956px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/aeadf7724b65.jpg",
+      "caption": "",
+      "source": "Smithsonian Center for Folklife and Cultural Heritage - Smithsonian  Institution",
+      "original_width": "1200px",
+      "original_height": "800px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1e855ebc6c12.webp",
+      "caption": "",
+      "source": "Fabrics USA INC",
+      "original_width": "2400px",
+      "original_height": "800px"
+    }
+  ]
+}

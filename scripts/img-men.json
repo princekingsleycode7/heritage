@@ -1,0 +1,54 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "stylish black man wearing kufi cap and gold chain fashion portrait"
+✅ Got 6 images
+{
+  "success": true,
+  "query": "stylish black man wearing kufi cap and gold chain fashion portrait",
+  "count": 6,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8e15f36bf6b6.png",
+      "caption": "",
+      "source": "Dupsie's African Fashion",
+      "original_width": "1080px",
+      "original_height": "2340px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b834be7ad26c.jpg",
+      "caption": "",
+      "source": "eBay",
+      "original_width": "1600px",
+      "original_height": "1600px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c849d9c766c4.jpeg",
+      "caption": "",
+      "source": "Walmart",
+      "original_width": "1000px",
+      "original_height": "1000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/efce46f35b9b.jpg",
+      "caption": "",
+      "source": "eBay",
+      "original_width": "1200px",
+      "original_height": "1200px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/06d417f645c7.jpg",
+      "caption": "",
+      "source": "Culture Type",
+      "original_width": "7732px",
+      "original_height": "5464px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3fddefae4c14.jpg",
+      "caption": "",
+      "source": "W Magazine",
+      "original_width": "828px",
+      "original_height": "1184px"
+    }
+  ]
+}
