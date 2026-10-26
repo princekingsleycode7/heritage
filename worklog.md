@@ -17,3 +17,20 @@ Stage Summary:
 - Deliverable: single-page Next.js 16 landing page for KÚFÍ NOIR at src/app/page.tsx
 - All references honored: Bloomair editorial structure, exact palette #080A0F/#D4B16A, Nefertiti kufi as hero
 - Verified runnable on port 3000 with all golden-path interactions working
+
+---
+Task ID: 2
+Agent: Main agent (Z.ai)
+Task: Swap the KÚFÍ NOIR landing page hero visual to the user's newly uploaded portrait (two men in gold-embroidered traditional caps on black backdrop) and promote it to the main hero image.
+
+Work Log:
+- Copied upload 6b6a8ed814c8b322301e1dec7b394e6e.jpg (1000×1509, near-black edges #000308) → public/hero/diaspora-royalty.jpg; sampled corner pixels to confirm seamless blend with bg-cosmic #080A0F
+- Rewrote src/components/landing/hero.tsx as split editorial hero: lg+ = full-height right portrait panel (47vw, object-[50%_14%]) with seam/bottom/top gradient blends, inset gold hairline frame, corner sparkle; left column = eyebrow, clamp-sized serif headline, copy, 3-row CTA stack, scroll hint; <lg = centered headline + arch-framed portrait card (echo arch + "FW26 — Diaspora Royalty" caption chip) + copy/CTAs
+- Kept brand motifs: gold halo, angled "Diaspora Royalty" ribbon (now bridges text/portrait seam at left-[46%]), left vertical Est. MMXXVI — Lagos ghost, GoldMarquee unchanged
+- Removed the right-edge giant ghost "Kúfí Noir" watermark after browser zoom proved its vertical-rl glyph metrics overlapped the model's face (verified by toggling the span in-browser); the portrait is now the unobstructed focal point
+- Verified via agent-browser: desktop 1440×900 (clean hero, seam invisible), mobile 390×844 (arch card + caption chip render beautifully), golden path (Shop the Drop anchor scroll OK, add-to-bag badge 0→1); no console/page errors; dev.log 200s; eslint clean
+
+Stage Summary:
+- Hero now features the user's uploaded portrait as the main visual, desktop full-bleed + mobile arch card
+- Old hero product image (nefertiti-kufi.jpg) remains in the Drop grid as a product card
+- All interactions re-verified working; page runs on port 3000
