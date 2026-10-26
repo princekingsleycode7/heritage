@@ -16,23 +16,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "KÚFÍ NOIR — Traditional Caps for the Diaspora",
+  title: "Imperial Treasures — Crafted for Presence",
   description:
-    "One-of-one traditional kufis, hand-finished in celestial gold. Lagos craft for the diaspora — wear your crown.",
+    "One-of-one imperial crowns and traditional headwear for men, hand-beaded in Lagos. Lagos craft for the diaspora — crafted for presence.",
   keywords: [
-    "kufi",
+    "imperial crowns",
+    "beaded crown",
+    "ade",
     "traditional caps",
     "African headwear",
     "diaspora fashion",
     "black owned",
     "luxury headwear",
   ],
-  authors: [{ name: "Kúfí Noir" }],
+  authors: [{ name: "Imperial Treasures" }],
   openGraph: {
-    title: "KÚFÍ NOIR — Wear Your Crown",
+    title: "Imperial Treasures — Crafted for Presence",
     description:
-      "Traditional kufis, hand-finished in celestial gold. Crowned in Lagos, worn worldwide.",
-    siteName: "Kúfí Noir",
+      "One-of-one imperial crowns, hand-beaded in Lagos. Crowned at home, worn worldwide.",
+    siteName: "Imperial Treasures",
     type: "website",
   },
 };

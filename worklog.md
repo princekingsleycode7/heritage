@@ -55,3 +55,21 @@ Stage Summary:
 - New "The Crown Rack" section = loops-store mechanics adapted to KÚFÍ NOIR palette (Celestial Gold accent replaces neon yellow)
 - Lenis smooth scrolling site-wide, GSAP ScrollTrigger pinned scrub carousel
 - All golden paths browser-verified working on port 3000
+
+---
+Task ID: 4
+Agent: Main agent (Z.ai)
+Task: Use the brand's real product images (5 Cloudinary URLs) for the rack + products and add a linked /shop page (men's headwear only); add 4 community images as the first community set; fix the newsletter input design; rebrand the company to "Imperial Treasures — crafted for presence".
+
+Work Log:
+- Downloaded all 9 Cloudinary images; identified products as Yoruba royal beaded crowns (adé ọba) and community shots as Nigerian traditional rulers (2 were phone screenshots)
+- scripts/process_images.py: cropped 5 products to consistent 4:5 (ade-sovereign, ade-ancestor, ade-coral, ade-crimson, ade-jade) with focal-biased crops; auto-detected + extracted the photo region out of both phone screenshots (set-01, set-03); 3:2 crop for the landscape event shot (set-02), 3:4 for the throne portrait (set-04) → public/products + public/community
+- Created src/lib/products.ts (single source of truth: 5 crowns, names/lineage/prices $745–895); extracted shared ProductCard (src/components/landing/product-card.tsx) used by Drop + Shop
+- Drop grid now shows the 4 featured real crowns + "Browse the full collection" Link → /shop with "five crowns, men only, one of each" note
+- Crown Rack rail switched to the 5 real crowns (dynamic N: "5 crowns — one rail", counter 01—05); "View piece" → /shop
+- Built /shop (src/app/shop/page.tsx + landing/shop.tsx): register header + gold marquee, 3-col grid (5 products + join teaser cell), "Numbered, by hand" register list with quick-add buttons, service notes (certified one-of-one / ships worldwide / presentation case), "Back to the story" → /
+- Nav: left button relabeled Menu, added persistent Shop link → /shop (mobile + desktop), drawer gains "The Shop" entry, go() now routes cross-page anchors (pathname !== "/" → router.push("/#...") — verified /shop → The Drop lands on home #drop)
+- Rebrand: nav wordmark IMPERIAL TREASURES, drawer tagline "Crafted for presence.", hero H1 Imperial/Treasures + eyebrow "Traditional crowns — crafted for presence" + updated copy/marquee, Heritage brand sentence rewritten to crowns, Voices quotes reference real products, footer (brand col, Shop/House/Care links → /shop + /#anchors, giant two-line IMPERIAL TREASURES ghost, © 2026 Imperial Treasures, "Crafted for presence"), layout.tsx metadata
+- Join newsletter input redesigned: solid cream field with 2px ink border + inset shadow + visible value, matched ink CTA — verified invalid state shows error, valid shows Royal Line success panel
+- Community first set: 4-photo mosaic (7/5 + 5/7 grid) inside Voices above the quote cards, numbered 01–04 with caption chips + "Set 01 — the crowns in the wild · more from the community soon"
+- Verified via agent-browser: desktop 1440 (hero, drop, rack intro/mid with real crowns, voices gallery, join, footer, shop header/grid/register/service), mobile 390 (hero, drop, shop, drawer, rack scrub to 03 + release into Voices), add-to-bag badge 0→1 + toast from shop register, cross-route menu navigation, newsletter invalid+valid; lint clean; dev.log all 200s, zero console/page errors

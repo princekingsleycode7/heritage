@@ -79,20 +79,20 @@ export function Hero() {
             {...fadeUp(0.1)}
             className="mb-4 text-[11px] font-medium uppercase tracking-[0.45em] text-gold sm:mb-6 lg:text-[10px] lg:tracking-[0.32em]"
           >
-            Traditional caps — reimagined for the diaspora
+            Traditional crowns — crafted for presence
           </motion.p>
           <h1 className="font-serif font-medium leading-[0.85]">
             <motion.span
               {...fadeUp(0.25)}
               className="block text-[clamp(4rem,10.5vw,9.25rem)] tracking-[-0.02em] text-gold"
             >
-              Kúfí Noir
+              Imperial
             </motion.span>
             <motion.span
               {...fadeUp(0.45)}
-              className="-mt-[0.5vw] block font-normal italic text-cream text-[clamp(1.9rem,5vw,4.4rem)]"
+              className="-mt-[0.5vw] block font-normal italic text-cream text-[clamp(2.6rem,7vw,6.2rem)]"
             >
-              Wear Your Crown
+              Treasures
             </motion.span>
           </h1>
         </div>
@@ -134,8 +134,9 @@ export function Hero() {
             {...fadeUp(0.8)}
             className="text-[15px] leading-relaxed text-cream/80"
           >
-            One-of-one kufis cut from black wool and velvet, hand-finished in
-            celestial gold. Crowned in Lagos — worn from Atlanta to London.
+            One-of-one royal crowns, hand-beaded in our Lagos atelier —
+            traditional headwear for men of presence. Crowned in Lagos, worn
+            from Atlanta to London.
           </motion.p>
 
           <motion.nav
@@ -197,11 +198,11 @@ export function Hero() {
 }
 
 const MARQUEE_ITEMS = [
-  "Hand-finished in Lagos",
+  "Imperial Treasures",
+  "Crafted for presence",
   "One-of-one crowns",
-  "Diaspora owned",
+  "Hand-finished in Lagos",
   "Ships worldwide",
-  "Artisans paid 2× market rate",
   "Est. MMXXVI",
 ];
 

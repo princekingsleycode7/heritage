@@ -74,11 +74,11 @@ export function Heritage() {
                 door, and put it back on like armor.
               </p>
               <p>
-                Kúfí Noir carries that ritual across the water. Every cap is cut
-                in our Lagos atelier from black wool and velvet, then finished
-                by hand with celestial gold — pendants, chains, and emblems cast
-                by jewellers who learned their trade at the bench, not a
-                factory line. No two leave the workshop alike.
+                Imperial Treasures carries that ritual across the water. Every
+                crown is beaded and finished by hand in our Lagos atelier —
+                celestial gold thread, pendants, and emblems cast by jewellers
+                who learned their trade at the bench, not a factory line. No
+                two leave the workshop alike.
               </p>
               <p>
                 And we pay our 38 artisans twice the market rate, because
@@ -125,24 +125,51 @@ export function Heritage() {
 const VOICES = [
   {
     quote:
-      "The Nefertíti kufi is a whole conversation starter. Wore it to a day party in Atlanta and got stopped five times before I hit the bar.",
+      "The Sovereign Adé is a whole conversation starter. Wore it to a day party in Atlanta and got stopped five times before I hit the bar.",
     name: "Amara J.",
     city: "Atlanta",
-    piece: "Nefertíti Kufi",
+    piece: "Sovereign Adé",
   },
   {
     quote:
-      "Finally headwear that carries our history without shouting. The goldwork is unreal up close — you can feel it was done by hand.",
+      "Finally headwear that carries our history without shouting. The beadwork is unreal up close — you can feel it was done by hand.",
     name: "Kwame A.",
     city: "London",
-    piece: "Obá Emblem Cap",
+    piece: "Coral Rite Crown",
   },
   {
     quote:
       "Ordered one for my dad's 60th, ended up keeping it for myself. It hits different when the crown is actually yours. He got his own.",
     name: "Nia W.",
     city: "Toronto",
-    piece: "Àdé Royal Crown",
+    piece: "Crimson Regalia Adé",
+  },
+];
+
+const COMMUNITY = [
+  {
+    img: "/community/set-02.jpg",
+    caption: "The Oba — in gold",
+    alt: "Traditional ruler in a golden beaded crown and black-and-gold embroidered robe with coral bead necklaces at an outdoor gathering",
+    span: "lg:col-span-7",
+  },
+  {
+    img: "/community/set-04.jpg",
+    caption: "Throne room — red regalia",
+    alt: "Traditional ruler standing in a palace throne room wearing a red and gold beaded crown with coral beads",
+    span: "lg:col-span-5",
+  },
+  {
+    img: "/community/set-01.jpg",
+    caption: "Royal father — seated",
+    alt: "Elder traditional ruler seated in red and gold robes wearing a purple and gold beaded crown",
+    span: "lg:col-span-5",
+  },
+  {
+    img: "/community/set-03.jpg",
+    caption: "King & queen — coral rite",
+    alt: "King in white robes with a gold beaded crown and queen in coral red attire seated together at a ceremony",
+    span: "lg:col-span-7",
   },
 ];
 
@@ -159,6 +186,50 @@ export function Voices() {
           <h2 className="mx-auto mt-5 max-w-2xl font-serif text-[clamp(2.4rem,5vw,4.2rem)] font-medium leading-[1.02] text-cream">
             Crowned in <span className="italic text-gold">your city</span>
           </h2>
+        </Reveal>
+
+        {/* ── The community — first set ── */}
+        <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-12 lg:gap-4">
+          {COMMUNITY.map((c, i) => (
+            <Reveal
+              key={c.img}
+              delay={i * 0.08}
+              className={c.span ?? "lg:col-span-6"}
+            >
+              <figure className="group relative h-56 overflow-hidden border border-cosmic-line sm:h-72 lg:h-[420px]">
+                <Image
+                  src={c.img}
+                  alt={c.alt}
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 50vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cosmic/85 via-transparent to-cosmic/20"
+                />
+                <span
+                  aria-hidden
+                  className="absolute right-4 top-3 font-serif text-2xl italic text-cream/40"
+                >
+                  0{i + 1}
+                </span>
+                <figcaption className="absolute bottom-4 left-4 flex items-center gap-2.5 bg-cosmic/70 px-3.5 py-2 backdrop-blur">
+                  <Sparkle className="size-3 shrink-0 text-gold" />
+                  <span className="text-[10px] font-medium uppercase tracking-[0.28em] text-gold-soft">
+                    {c.caption}
+                  </span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={0.1} className="mb-16 flex justify-center">
+          <p className="flex items-center gap-3 text-[10px] uppercase tracking-[0.35em] text-muted-foreground">
+            Set 01 — the crowns in the wild
+            <span className="h-px w-10 bg-gold/40" aria-hidden />
+            more from the community soon
+          </p>
         </Reveal>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

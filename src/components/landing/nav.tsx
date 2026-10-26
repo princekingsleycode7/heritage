@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { ShoppingBag } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useBag } from "@/lib/bag-store";
 import {
@@ -15,10 +16,11 @@ import {
 } from "@/components/ui/sheet";
 
 const MENU_LINKS = [
+  { label: "The Shop", href: "/shop", note: "Browse every crown" },
   { label: "The Drop", href: "#drop", note: "This season's crowns" },
+  { label: "The Crown Rack", href: "#rack", note: "Every crown on one rail" },
   { label: "Our Heritage", href: "#heritage", note: "Lagos hands, gold thread" },
   { label: "Lookbook", href: "#lookbook", note: "FW26 — Diaspora Royalty" },
-  { label: "The Crown Rack", href: "#rack", note: "Every cap on one rail" },
   { label: "Voices", href: "#voices", note: "From the community" },
   { label: "Join the Line", href: "#join", note: "First access, always" },
 ];
@@ -28,6 +30,7 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -38,6 +41,15 @@ export function Nav() {
 
   const go = (href: string) => {
     setOpen(false);
+    // Cross-route: menu anchors live on the home page
+    if (!href.startsWith("#")) {
+      router.push(href);
+      return;
+    }
+    if (pathname !== "/") {
+      router.push(`/${href}`);
+      return;
+    }
     // Prefer Lenis for buttery in-page glides; fall back to router jump
     if (window.__lenis) {
       // Anchor to GSAP's pin-spacer so pinned sections resolve stably
@@ -71,7 +83,7 @@ export function Nav() {
         aria-label="Main"
         className="relative mx-auto flex h-16 max-w-[1600px] items-center justify-between px-5 sm:h-[72px] sm:px-10"
       >
-        {/* Left — menu + shop */}
+        {/* Left — menu */}
         <div className="flex flex-1 items-center gap-3 sm:gap-5">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -86,7 +98,7 @@ export function Nav() {
                   <span className="h-px w-full bg-current transition-all group-hover:w-3" />
                 </span>
                 <span className="hidden text-[11px] font-medium uppercase tracking-[0.3em] sm:inline">
-                  Shop
+                  Menu
                 </span>
               </button>
             </SheetTrigger>
@@ -96,14 +108,14 @@ export function Nav() {
             >
               <div className="flex h-full flex-col">
                 <SheetHeader className="border-b border-cosmic-line px-7 py-6 text-left">
-                  <SheetTitle className="font-serif text-xl tracking-[0.18em] text-cream">
-                    KÚFÍ NOIR
+                  <SheetTitle className="whitespace-nowrap font-serif text-lg tracking-[0.18em] text-cream sm:text-xl">
+                    IMPERIAL TREASURES
                   </SheetTitle>
                   <SheetDescription className="sr-only">
                     Site navigation menu
                   </SheetDescription>
-                  <p className="mt-1 text-[11px] uppercase tracking-[0.3em] text-gold">
-                    Wear your crown
+                  <p className="mt-1 font-serif text-[13px] italic tracking-wide text-gold">
+                    Crafted for presence.
                   </p>
                 </SheetHeader>
                 <ul className="flex-1 overflow-y-auto px-7 py-6">
@@ -133,7 +145,7 @@ export function Nav() {
                     Lagos — Atlanta — London
                   </p>
                   <p className="mt-2 font-serif text-sm italic text-gold-soft">
-                    Hand-finished in celestial gold.
+                    Hand-finished for presence.
                   </p>
                 </div>
               </div>
@@ -142,15 +154,27 @@ export function Nav() {
         </div>
 
         {/* Center — wordmark */}
-        <a
-          href="#top"
-          className="absolute left-1/2 -translate-x-1/2 font-serif text-lg font-semibold tracking-[0.22em] text-cream transition-colors hover:text-gold sm:text-xl"
+        <button
+          onClick={() => go("#top")}
+          aria-label="Imperial Treasures — back to top"
+          className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-serif text-[13px] font-semibold tracking-[0.2em] text-cream transition-colors hover:text-gold sm:text-xl sm:tracking-[0.22em]"
         >
-          KÚFÍ&nbsp;NOIR
-        </a>
+          IMPERIAL&nbsp;TREASURES
+        </button>
 
-        {/* Right — bag */}
-        <div className="flex flex-1 items-center justify-end">
+        {/* Right — shop + bag */}
+        <div className="flex flex-1 items-center justify-end gap-5 sm:gap-7">
+          <Link
+            href="/shop"
+            className="flex items-center gap-2 py-2 text-cream transition-colors hover:text-gold"
+          >
+            <span className="hidden text-[11px] font-medium uppercase tracking-[0.3em] sm:inline">
+              Shop
+            </span>
+            <span className="text-[11px] font-medium uppercase tracking-[0.2em] sm:hidden">
+              Shop
+            </span>
+          </Link>
           <button
             aria-label={`Shopping bag, ${count} item${count === 1 ? "" : "s"}`}
             onClick={() => go("#drop")}
@@ -182,9 +206,3 @@ export function Nav() {
     </header>
   );
 }
-
-export function CloseOnNav() {
-  return null; // placeholder for potential future use
-}
-
-export { Menu, X };

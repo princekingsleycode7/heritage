@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowRight, Check, Instagram, Twitter, Youtube } from "lucide-react";
 import { motion } from "framer-motion";
 import { Reveal, Sparkle } from "./ui";
@@ -28,9 +29,9 @@ export function Join() {
       {/* ghost wordmark */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-serif text-[22vw] font-bold leading-none text-ink/5"
+        className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 select-none whitespace-nowrap font-serif text-[11vw] font-bold leading-none text-ink/5"
       >
-        KÚFÍ NOIR
+        IMPERIAL TREASURES
       </span>
 
       <div className="relative mx-auto max-w-3xl px-6 text-center sm:px-10">
@@ -83,14 +84,14 @@ export function Join() {
                   setEmail(e.target.value);
                   setError(null);
                 }}
-                placeholder="you@theline.com"
+                placeholder="you@example.com"
                 aria-invalid={!!error}
                 aria-describedby={error ? "royal-email-error" : undefined}
-                className="h-14 flex-1 border border-ink/40 bg-transparent px-5 text-sm text-ink placeholder:text-ink/45 focus:border-ink focus:outline-none"
+                className="h-14 flex-1 border-2 border-ink bg-cream px-5 text-[15px] text-ink shadow-[inset_0_2px_6px_rgba(8,10,15,0.08)] placeholder:text-ink/40 focus:border-cosmic focus:outline-none"
               />
               <button
                 type="submit"
-                className="group flex h-14 items-center justify-center gap-3 bg-ink px-8 text-[12px] font-bold uppercase tracking-[0.3em] text-gold transition-colors hover:bg-cosmic-soft"
+                className="group flex h-14 items-center justify-center gap-3 border-2 border-ink bg-ink px-8 text-[12px] font-bold uppercase tracking-[0.3em] text-gold transition-colors hover:bg-cosmic-soft"
               >
                 Claim your spot
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
@@ -117,15 +118,30 @@ export function Join() {
 const FOOTER_COLS = [
   {
     title: "Shop",
-    links: ["The Drop", "Kufis", "Wide Crowns", "Velvet Series", "Gift Cards"],
+    links: [
+      { label: "All Crowns", href: "/shop" },
+      { label: "The Drop", href: "/#drop" },
+      { label: "The Crown Rack", href: "/#rack" },
+      { label: "Lookbook", href: "/#lookbook" },
+    ],
   },
   {
     title: "House",
-    links: ["Our Heritage", "The Atelier", "Journal", "Stockists", "Contact"],
+    links: [
+      { label: "Our Heritage", href: "/#heritage" },
+      { label: "Voices", href: "/#voices" },
+      { label: "Join the Line", href: "/#join" },
+      { label: "Journal", href: "/#heritage" },
+    ],
   },
   {
     title: "Care",
-    links: ["Shipping & Returns", "Size Guide", "Gold Care", "FAQ"],
+    links: [
+      { label: "Shipping & Returns", href: "/#join" },
+      { label: "Size Guide", href: "/shop" },
+      { label: "Bead Care", href: "/#heritage" },
+      { label: "FAQ", href: "/#join" },
+    ],
   },
 ];
 
@@ -136,12 +152,12 @@ export function Footer() {
         {/* Columns */}
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           <div className="col-span-2 sm:col-span-1">
-            <p className="font-serif text-xl tracking-[0.18em] text-cream">
-              KÚFÍ NOIR
+            <p className="font-serif text-lg tracking-[0.16em] text-cream">
+              IMPERIAL TREASURES
             </p>
             <p className="mt-3 max-w-[26ch] text-[13px] leading-relaxed text-muted-foreground">
-              Traditional caps, hand-finished in celestial gold. Lagos craft
-              for the diaspora.
+              Imperial crowns and traditional headwear for men, hand-beaded in
+              Lagos. Crafted for presence.
             </p>
             <div className="mt-6 flex items-center gap-4 text-cream/70">
               <a
@@ -175,13 +191,13 @@ export function Footer() {
               </h3>
               <ul className="mt-5 space-y-3">
                 {col.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#top"
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
                       className="text-[13px] text-cream/70 transition-colors hover:text-gold"
                     >
-                      {link}
-                    </a>
+                      {link.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -192,17 +208,18 @@ export function Footer() {
         {/* Giant wordmark */}
         <p
           aria-hidden
-          className="text-ghost-gold mt-16 select-none text-center font-serif text-[clamp(3rem,11.5vw,11rem)] font-bold leading-none tracking-[0.06em]"
+          className="text-ghost-gold mt-16 select-none text-center font-serif text-[clamp(2.6rem,10vw,9.5rem)] font-bold leading-[0.92] tracking-[0.06em]"
         >
-          KÚFÍ NOIR
+          IMPERIAL
+          <span className="block italic">TREASURES</span>
         </p>
 
         {/* Bottom row */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-cosmic-line pt-8 text-[11px] uppercase tracking-[0.25em] text-muted-foreground sm:flex-row">
-          <p>© 2026 Kúfí Noir — Lagos · Atlanta · London</p>
+          <p>© 2026 Imperial Treasures — Lagos · Atlanta · London</p>
           <p className="flex items-center gap-2">
             <Sparkle className="size-3 text-gold" />
-            Wear your crown
+            Crafted for presence
           </p>
           <div className="flex gap-6">
             <a href="#top" className="transition-colors hover:text-gold">

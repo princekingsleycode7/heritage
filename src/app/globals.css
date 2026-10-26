@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  /* ── KÚFÍ NOIR brand palette ─────────────────────── */
+  /* ── Imperial Treasures brand palette ─────────────────────── */
   --color-cosmic: #080a0f; /* COSMIC BLACK  */
   --color-cosmic-soft: #0d1017; /* elevated panel  */
   --color-cosmic-line: #1c202c; /* hairline border */

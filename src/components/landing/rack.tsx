@@ -1,81 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useBag } from "@/lib/bag-store";
+import { PRODUCTS } from "@/lib/products";
 import { Sparkle } from "./ui";
 
-type RackPiece = {
-  id: string;
-  name: string;
-  lineage: string;
-  price: number;
-  img: string;
-  alt: string;
-};
-
-const PIECES: RackPiece[] = [
-  {
-    id: "nefertiti",
-    name: "Nefertíti Kufi",
-    lineage: "Black wool — gold pendant drape",
-    price: 185,
-    img: "/products/nefertiti-kufi.jpg",
-    alt: "Black wool kufi with gold Nefertiti pendant and draped gold chains on a gold stand",
-  },
-  {
-    id: "zuri",
-    name: "Zùrì Velvet Kufi",
-    lineage: "Black velvet — gold crescent brooch",
-    price: 158,
-    img: "/products/zuri-velvet.jpg",
-    alt: "Black velvet dome kufi with a polished gold crescent-moon brooch and embroidered bands",
-  },
-  {
-    id: "ade-royal",
-    name: "Àdé Royal Crown",
-    lineage: "Brushed twill — crowned gold crest",
-    price: 165,
-    img: "/products/ade-royal.jpg",
-    alt: "Black cap with ornate metallic gold royal crown emblem on a dark stone pedestal",
-  },
-  {
-    id: "iyawo",
-    name: "Ìyàwó Ivory Lace",
-    lineage: "Ivory lace — gold thread stitch",
-    price: 172,
-    img: "/products/iyawo-ivory.jpg",
-    alt: "Ivory lace kufi with gold thread stitching displayed on a black velvet bust",
-  },
-  {
-    id: "sankofa",
-    name: "Sankofa Wide Crown",
-    lineage: "Black felt — chain brim, bird pin",
-    price: 175,
-    img: "/products/sankofa-crown.jpg",
-    alt: "Black wide-brim felt crown with gold chain and sankofa bird pin on a velvet bust",
-  },
-  {
-    id: "osun",
-    name: "Ọ̀ṣun Bronze Weave",
-    lineage: "Bronze weave — cowrie detail",
-    price: 168,
-    img: "/products/osun-bronze.jpg",
-    alt: "Bronze and black woven pattern kufi with cowrie-shell detail on an antique brass stand",
-  },
-  {
-    id: "oba",
-    name: "Obá Emblem Cap",
-    lineage: "Black velvet — laurel plaque",
-    price: 195,
-    img: "/products/oba-emblem.jpg",
-    alt: "Black velvet cap with gold laurel Oba emblem and chain fringe on an antique gold stand",
-  },
-];
+const PIECES = PRODUCTS;
 
 const N = PIECES.length;
 
@@ -88,7 +24,7 @@ function RackItem({
   index,
   active,
 }: {
-  piece: RackPiece;
+  piece: (typeof PIECES)[number];
   index: number;
   active: boolean;
 }) {
@@ -280,7 +216,7 @@ export function CrownRack() {
           The Crown Rack
         </span>
         <span className="hidden text-[10px] uppercase tracking-[0.4em] text-muted-foreground sm:block">
-          Seven pieces — one rail
+          {N} crowns — one rail
         </span>
       </div>
 
@@ -330,7 +266,7 @@ export function CrownRack() {
         <div className="mt-7 flex items-center gap-3 bg-gold px-5 py-2.5">
           <Sparkle className="size-3.5 text-ink" />
           <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-ink md:text-[11px]">
-            Every cap we make — FW26
+            Every crown we make — FW26
           </span>
         </div>
         <p className="mt-10 flex items-center gap-3 text-[10px] uppercase tracking-[0.4em] text-muted-foreground">
@@ -376,14 +312,14 @@ export function CrownRack() {
             <span>{String(N).padStart(2, "0")}</span>
           </div>
 
-          <a
-            href="#drop"
+          <Link
+            href="/shop"
             className="flex items-center justify-center gap-2 border border-gold/40 px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-gold transition-colors hover:bg-gold/10 sm:w-fit sm:justify-self-end sm:px-6 sm:text-[11px] sm:tracking-[0.3em]"
           >
             <span className="hidden sm:inline">View piece</span>
             <span className="sm:hidden">View</span>
             <ArrowUpRight className="size-4" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>
