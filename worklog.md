@@ -34,3 +34,24 @@ Stage Summary:
 - Hero now features the user's uploaded portrait as the main visual, desktop full-bleed + mobile arch card
 - Old hero product image (nefertiti-kufi.jpg) remains in the Drop grid as a product card
 - All interactions re-verified working; page runs on port 3000
+
+---
+Task ID: 3
+Agent: Main agent (Z.ai)
+Task: Study the user's reference video (loops-virtual-store.mp4 — loops® virtual store) and rebuild its design/structure as "The Crown Rack" — a new caps-showcase section placed before Voices, using GSAP + Lenis with emphasis on smoothness.
+
+Work Log:
+- Analyzed video via frame extraction (16 frames → 2 grids → vision model): loops virtual store = dolly-zoom from blurred studio into a sharp horizontal garment rail, ghost category headline behind, sliding-belt carousel with accent-chip labels on the active item, dimmed/blurred DoF side items, compact control bar with rolling counter
+- Generated 3 new product shots matching existing studio style (zuri-velvet, iyawo-ivory, osun-bronze) → 7 pieces on the rail
+- Installed gsap@3.15 + lenis@1.3.27; removed native scroll-behavior:smooth (conflicts with Lenis)
+- Added SmoothScroll provider (Lenis lerp 0.09 + gsap.ticker + ScrollTrigger.update sync + anchor-click delegation); exposed window.__lenis; nav go() now glides via Lenis
+- Built src/components/landing/rack.tsx: pinned section (end +=280% desktop / 230% mobile, scrub:1), intro veil dissolve + dolly (scale 1.15→1, blur 14→0), rail slides -step()*(N-1) with DOM-measured step, active index derived from progress (exact linear centering), gold name chip + rolling counter (01—07) + Add-to-bag (zustand + toast) + View piece link; ghost "crown / rack" headline, rail hairline + legs, floor shadows, DoF blur/scale on inactive pieces
+- Placed <CrownRack /> between Lookbook and Voices in page.tsx; added "The Crown Rack" to nav Sheet menu
+- Fixed anchor resolution to target GSAP's .pin-spacer wrapper (pinned sections are position:fixed mid-pin; resolves correctly from above AND below — verified menu→rack from Voices lands at pin start, Piece 1)
+- Verified via agent-browser: desktop walk 1→3→4→7 exact per linear math, end state + release into Voices, add-to-bag badge 0→1 + toast, View piece → #drop, mobile 390px walkthrough + chip visibility; lint clean; dev.log 200s
+- Noted: pre-existing dev-only Radix aria-controls hydration warning (verified identical on stashed original code); suppressed via suppressHydrationWarning on trigger; production unaffected
+
+Stage Summary:
+- New "The Crown Rack" section = loops-store mechanics adapted to KÚFÍ NOIR palette (Celestial Gold accent replaces neon yellow)
+- Lenis smooth scrolling site-wide, GSAP ScrollTrigger pinned scrub carousel
+- All golden paths browser-verified working on port 3000

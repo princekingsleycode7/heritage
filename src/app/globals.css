@@ -89,7 +89,8 @@
     @apply bg-cosmic text-cream;
   }
   html {
-    scroll-behavior: smooth;
+    /* smooth scrolling handled by Lenis — native smooth-behavior conflicts with it */
+    scroll-behavior: auto;
   }
   ::selection {
     background: #d4b16a;

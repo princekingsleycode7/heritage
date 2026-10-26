@@ -18,6 +18,7 @@ const MENU_LINKS = [
   { label: "The Drop", href: "#drop", note: "This season's crowns" },
   { label: "Our Heritage", href: "#heritage", note: "Lagos hands, gold thread" },
   { label: "Lookbook", href: "#lookbook", note: "FW26 — Diaspora Royalty" },
+  { label: "The Crown Rack", href: "#rack", note: "Every cap on one rail" },
   { label: "Voices", href: "#voices", note: "From the community" },
   { label: "Join the Line", href: "#join", note: "First access, always" },
 ];
@@ -37,7 +38,25 @@ export function Nav() {
 
   const go = (href: string) => {
     setOpen(false);
-    router.push(href);
+    // Prefer Lenis for buttery in-page glides; fall back to router jump
+    if (window.__lenis) {
+      // Anchor to GSAP's pin-spacer so pinned sections resolve stably
+      const el = document.querySelector(href);
+      const stable = el?.closest(".pin-spacer") ?? el;
+      if (stable) {
+        window.__lenis.scrollTo(stable as HTMLElement, {
+          duration: 1.6,
+          easing: (t: number) => 1 - Math.pow(1 - t, 4),
+        });
+      } else {
+        window.__lenis.scrollTo(href, {
+          duration: 1.6,
+          easing: (t: number) => 1 - Math.pow(1 - t, 4),
+        });
+      }
+    } else {
+      router.push(href);
+    }
   };
 
   return (
@@ -58,6 +77,7 @@ export function Nav() {
             <SheetTrigger asChild>
               <button
                 aria-label="Open menu"
+                suppressHydrationWarning
                 className="group flex items-center gap-3 py-2 text-cream transition-colors hover:text-gold"
               >
                 <span className="flex w-6 flex-col gap-[5px]">
