@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ShoppingBag } from "lucide-react";
+import { ArrowRight, ShoppingBag } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useBag } from "@/lib/bag-store";
+import { useBag, useBagCount } from "@/lib/bag-store";
 import {
   Sheet,
   SheetContent,
@@ -26,11 +26,18 @@ const MENU_LINKS = [
 ];
 
 export function Nav() {
-  const count = useBag((s) => s.count);
+  const count = useBagCount();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+
+  useEffect(() => {
+    // Pull the persisted bag back in after mount. The store ships empty on
+    // the first render (skipHydration), so SSR and client agree — then the
+    // Shop → Bag swap plays as a smooth animation.
+    useBag.persist.rehydrate();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -140,6 +147,22 @@ export function Nav() {
                     </li>
                   ))}
                 </ul>
+                {count > 0 && (
+                  <div className="px-7 pb-5">
+                    <button
+                      onClick={() => go("/checkout")}
+                      className="group flex w-full items-center justify-between border border-gold/40 bg-gold/10 px-5 py-4 transition-colors hover:bg-gold/20"
+                    >
+                      <span className="text-[11px] font-bold uppercase tracking-[0.3em] text-gold">
+                        Your bag — {count} crown{count === 1 ? "" : "s"}
+                      </span>
+                      <span className="flex items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-gold">
+                        Checkout
+                        <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </button>
+                  </div>
+                )}
                 <div className="border-t border-cosmic-line px-7 py-6">
                   <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
                     Lagos — Atlanta — London
@@ -162,45 +185,61 @@ export function Nav() {
           IMPERIAL&nbsp;TREASURES
         </button>
 
-        {/* Right — shop + bag */}
-        <div className="flex flex-1 items-center justify-end gap-5 sm:gap-7">
-          <Link
-            href="/shop"
-            className="flex items-center gap-2 py-2 text-cream transition-colors hover:text-gold"
-          >
-            <span className="hidden text-[11px] font-medium uppercase tracking-[0.3em] sm:inline">
-              Shop
-            </span>
-            <span className="text-[11px] font-medium uppercase tracking-[0.2em] sm:hidden">
-              Shop
-            </span>
-          </Link>
-          <button
-            aria-label={`Shopping bag, ${count} item${count === 1 ? "" : "s"}`}
-            onClick={() => go("#drop")}
-            className="group relative flex items-center gap-2.5 py-2 text-cream transition-colors hover:text-gold"
-          >
-            <span className="relative">
-              <ShoppingBag className="size-[18px]" strokeWidth={1.5} />
-              <AnimatePresence mode="popLayout">
-                {count > 0 && (
-                  <motion.span
-                    key={count}
-                    initial={{ scale: 0.4, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.4, opacity: 0 }}
-                    transition={{ type: "spring", stiffness: 500, damping: 22 }}
-                    className="absolute -right-2 -top-2 flex size-4 items-center justify-center rounded-full bg-gold text-[9px] font-bold text-ink"
+        {/* Right — unified shop/bag slot: Shop until something lands in the
+            bag, then it hands over to the bag icon with the count */}
+        <div className="flex flex-1 items-center justify-end">
+          <div className="relative flex h-9 w-14 items-center justify-end sm:w-20">
+            <AnimatePresence mode="wait" initial={false}>
+              {count > 0 ? (
+                <motion.div
+                  key="bag"
+                  initial={{ opacity: 0, x: 18, scale: 0.8 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: 18, scale: 0.8 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 flex items-center justify-end"
+                >
+                  <Link
+                    href="/checkout"
+                    aria-label={`Shopping bag, ${count} item${count === 1 ? "" : "s"} — checkout`}
+                    className="group relative flex items-center py-2 text-cream transition-colors hover:text-gold"
                   >
-                    {count}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </span>
-            <span className="hidden text-[11px] font-medium uppercase tracking-[0.3em] sm:inline">
-              Bag
-            </span>
-          </button>
+                    <ShoppingBag className="size-[20px]" strokeWidth={1.5} />
+                    <AnimatePresence mode="popLayout">
+                      <motion.span
+                        key={count}
+                        initial={{ scale: 0.4, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.4, opacity: 0 }}
+                        transition={{ type: "spring", stiffness: 500, damping: 22 }}
+                        className="absolute -right-2.5 -top-1.5 flex size-[18px] items-center justify-center rounded-full bg-gold text-[10px] font-bold text-ink shadow-[0_0_12px_rgba(212,177,106,0.45)]"
+                      >
+                        {count}
+                      </motion.span>
+                    </AnimatePresence>
+                  </Link>
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="shop"
+                  initial={{ opacity: 0, x: -18, scale: 0.9 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: -18, scale: 0.9 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 flex items-center justify-end"
+                >
+                  <Link
+                    href="/shop"
+                    className="group flex items-center gap-2 py-2 text-cream transition-colors hover:text-gold"
+                  >
+                    <span className="text-[11px] font-medium uppercase tracking-[0.3em]">
+                      Shop
+                    </span>
+                  </Link>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
       </nav>
     </header>

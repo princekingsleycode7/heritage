@@ -17,8 +17,8 @@ const SERVICE = [
   },
   {
     icon: Plane,
-    title: "Ships worldwide from Lagos",
-    body: "Tracked delivery in 5–9 days, insured door to door — Atlanta, London, Toronto and beyond.",
+    title: "Ships worldwide from Rivers State",
+    body: "Tracked delivery in 5–9 days, insured door to door — Lagos, London, Atlanta and beyond.",
   },
   {
     icon: Package,
@@ -31,12 +31,25 @@ export function ShopContent() {
   const { toast } = useToast();
   const addToBag = useBag((s) => s.addToBag);
 
-  const quickAdd = (name: string, price: number) => {
-    addToBag(name);
-    toast({
-      title: "Added to your bag",
-      description: `${name} — $${price}. The crown fits.`,
+  const quickAdd = (p: (typeof PRODUCTS)[number]) => {
+    const added = addToBag({
+      id: p.id,
+      name: p.name,
+      lineage: p.lineage,
+      price: p.price,
+      img: p.img,
     });
+    toast(
+      added
+        ? {
+            title: "Added to your bag",
+            description: `${p.name} — $${p.price}. The crown fits.`,
+          }
+        : {
+            title: "Already in your bag",
+            description: `${p.name} is reserved — checkout when you're ready.`,
+          }
+    );
   };
 
   return (
@@ -58,15 +71,16 @@ export function ShopContent() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-cream/75">
-              The full line of men&apos;s traditional headwear — five royal
-              crowns, hand-beaded in our Lagos atelier. One of each, registered
-              and numbered. When a piece finds its owner, it never returns.
+              The full line of men&apos;s traditional headwear — {PRODUCTS.length}{" "}
+              pieces, handcrafted in our Okrika atelier on the Niger Delta. One
+              of each, registered and numbered. When a piece finds its owner,
+              it never returns.
             </p>
           </Reveal>
           <Reveal delay={0.2}>
             <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
               <span className="flex items-center gap-2">
-                <Sparkle className="size-3 text-gold" /> 05 pieces
+                <Sparkle className="size-3 text-gold" /> {String(PRODUCTS.length).padStart(2, "0")} pieces
               </span>
               <span className="flex items-center gap-2">
                 <Sparkle className="size-3 text-gold" /> Men only
@@ -140,20 +154,34 @@ export function ShopContent() {
                   <span className="font-serif text-sm italic text-gold/70">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="font-serif text-lg text-cream transition-colors group-hover:text-gold sm:text-xl">
-                    {p.name}
-                  </h3>
+                  <Link
+                    href={`/shop/${p.slug}`}
+                    className="min-w-0"
+                    aria-label={`View ${p.name} — details and reservation`}
+                  >
+                    <h3 className="font-serif text-lg text-cream transition-colors group-hover:text-gold sm:text-xl">
+                      {p.name}
+                    </h3>
+                  </Link>
                   <p className="col-span-3 pl-8 text-[11px] uppercase tracking-[0.18em] text-muted-foreground sm:col-span-1 sm:pl-0">
                     {p.lineage}
                   </p>
                   <p className="font-serif text-lg text-gold">${p.price}</p>
-                  <button
-                    onClick={() => quickAdd(p.name, p.price)}
-                    aria-label={`Add ${p.name} to bag — $${p.price}`}
-                    className="border border-gold/40 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-gold transition-colors hover:bg-gold hover:text-ink"
-                  >
-                    Add
-                  </button>
+                  <div className="flex items-center gap-3">
+                    <Link
+                      href={`/shop/${p.slug}`}
+                      className="hidden border border-cosmic-line px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-cream/70 transition-colors hover:border-gold/50 hover:text-gold lg:block"
+                    >
+                      View
+                    </Link>
+                    <button
+                      onClick={() => quickAdd(p)}
+                      aria-label={`Add ${p.name} to bag — $${p.price}`}
+                      className="border border-gold/40 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-gold transition-colors hover:bg-gold hover:text-ink"
+                    >
+                      Add
+                    </button>
+                  </div>
                 </div>
               </Reveal>
             ))}

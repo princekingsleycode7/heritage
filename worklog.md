@@ -73,3 +73,21 @@ Work Log:
 - Join newsletter input redesigned: solid cream field with 2px ink border + inset shadow + visible value, matched ink CTA — verified invalid state shows error, valid shows Royal Line success panel
 - Community first set: 4-photo mosaic (7/5 + 5/7 grid) inside Voices above the quote cards, numbered 01–04 with caption chips + "Set 01 — the crowns in the wild · more from the community soon"
 - Verified via agent-browser: desktop 1440 (hero, drop, rack intro/mid with real crowns, voices gallery, join, footer, shop header/grid/register/service), mobile 390 (hero, drop, shop, drawer, rack scrub to 03 + release into Voices), add-to-bag badge 0→1 + toast from shop register, cross-route menu navigation, newsletter invalid+valid; lint clean; dev.log all 200s, zero console/page errors
+
+---
+Task ID: 5
+Agent: Main agent (Z.ai)
+Task: Unified Shop/Cart nav button with animated swap, Shop in hamburger menu, /checkout with card+crypto payment and hardcoded success, newsletter input redesign, hero "Explore the Collection" → /shop.
+
+Work Log:
+- Rewrote src/lib/bag-store.ts: real line items (one-of-one → idempotent addToBag returning boolean), removeFromBag/clearBag, useBagCount selector, bagSubtotal helper; zustand persist to localStorage ("imperial-bag") with skipHydration + manual rehydrate() in Nav useEffect (SSR renders fresh-visitor state, swap plays as animation)
+- Nav unified slot: AnimatePresence mode="wait" — Shop link (→/shop) when count=0; after add it slides/fades out and the bag icon (gold count badge, glow) slides in → /checkout; badge pops on count change; drawer gains conditional gold "Your bag — N crowns / Checkout →" strip above footer; "The Shop" remains first menu entry
+- Built /checkout (src/app/checkout/page.tsx + landing/checkout.tsx): "Seal the order" header with ghost IT; numbered sections 01 Contact (email) / 02 Delivery (name, phone, address, city, country select) / 03 Payment (Card vs Crypto option cards; card fields with live formatting 4242 4242 4242 4242 + MM/YY; crypto coin chips USDT/BTC/ETH + wallet-request note); sticky order summary (thumbs, remove w/ layout animation, complimentary insured shipping, totals); inline validation errors; fake 1.2s "Sealing your order…" state → hardcoded success screen (gold check spring, ORDER IT-2026-0042 — CONFIRMED, recap with method/coin/email/total, 3 next-steps, Back to the house + Explore the collection) and clearBag(); empty-bag state with /shop CTA
+- Updated add-to-bag call sites (product-card, rack, shop register) to pass full product + "Already in your bag" toast variant
+- Newsletter redesign: single unified cream bar (input + flush ink button, border-2 ink, inset shadow, focus-within ring), error state = dark-red border + ink error pill with icon, microcopy "One email per drop — unsubscribe anytime"; matches checkout field language
+- Hero quick-action row 1 relabeled "Explore the Collection" → Link /shop (was "Shop the Drop" anchor)
+- Browser-verified (desktop 1440 + mobile 390): fresh nav = SHOP only; add → bag badge swap; reload keeps bag (persist); drawer strip; card success + crypto-BTC success; empty-submit validation; empty state; already-in-bag toast (badge stays 1); newsletter invalid+valid; hero CTA → /shop; FOUND + FIXED mobile horizontal overflow (aside truncate nowrap set grid track min-content 527px → min-w-0 on form/aside); zero console errors; lint clean; dev.log all 200s
+
+Stage Summary:
+- Shop and cart are now one unified, animated nav control; checkout covers card + crypto with hardcoded confirmation IT-2026-0042
+- Bag persists across reloads; clears on success; one-of-one pieces can't double-add

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
 import { Sparkle } from "./ui";
@@ -144,13 +145,13 @@ export function Hero() {
             aria-label="Quick actions"
             className="mx-auto mt-8 w-full max-w-[380px] border border-gold/40 bg-cosmic/70 backdrop-blur-sm lg:mx-0"
           >
-            <a
-              href="#drop"
+            <Link
+              href="/shop"
               className="group flex items-center justify-between border-b border-gold/30 px-6 py-4 text-sm text-cream transition-colors hover:bg-gold/10 hover:text-gold"
             >
-              Shop the Drop
+              Explore the Collection
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </a>
+            </Link>
             <a
               href="#lookbook"
               className="group flex items-center justify-between border-b border-gold/30 bg-gold px-6 py-4 text-sm font-semibold text-ink transition-colors hover:bg-gold-bright"

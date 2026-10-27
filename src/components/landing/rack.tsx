@@ -108,11 +108,24 @@ export function CrownRack() {
 
   const handleAdd = useCallback(() => {
     const piece = PIECES[activeRef.current];
-    addToBag(piece.name);
-    toast({
-      title: "Added to your bag",
-      description: `${piece.name} — $${piece.price}. The crown fits.`,
+    const added = addToBag({
+      id: piece.id,
+      name: piece.name,
+      lineage: piece.lineage,
+      price: piece.price,
+      img: piece.img,
     });
+    toast(
+      added
+        ? {
+            title: "Added to your bag",
+            description: `${piece.name} — $${piece.price}. The crown fits.`,
+          }
+        : {
+            title: "Already in your bag",
+            description: `${piece.name} is reserved — checkout when you're ready.`,
+          }
+    );
   }, [addToBag, toast]);
 
   useEffect(() => {

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Instagram, Twitter, Youtube } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, Instagram, Twitter, Youtube } from "lucide-react";
 import { motion } from "framer-motion";
 import { Reveal, Sparkle } from "./ui";
 
@@ -68,42 +68,49 @@ export function Join() {
               </p>
             </motion.div>
           ) : (
-            <form
-              onSubmit={submit}
-              noValidate
-              className="mx-auto mt-10 flex max-w-xl flex-col gap-3 sm:flex-row"
-            >
-              <label htmlFor="royal-email" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="royal-email"
-                type="email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  setError(null);
-                }}
-                placeholder="you@example.com"
-                aria-invalid={!!error}
-                aria-describedby={error ? "royal-email-error" : undefined}
-                className="h-14 flex-1 border-2 border-ink bg-cream px-5 text-[15px] text-ink shadow-[inset_0_2px_6px_rgba(8,10,15,0.08)] placeholder:text-ink/40 focus:border-cosmic focus:outline-none"
-              />
-              <button
-                type="submit"
-                className="group flex h-14 items-center justify-center gap-3 border-2 border-ink bg-ink px-8 text-[12px] font-bold uppercase tracking-[0.3em] text-gold transition-colors hover:bg-cosmic-soft"
+            <form onSubmit={submit} noValidate className="mx-auto mt-10 max-w-xl">
+              {/* unified royal bar — same field language as the checkout */}
+              <div
+                className={`flex flex-col border-2 bg-cream shadow-[inset_0_2px_6px_rgba(8,10,15,0.10)] transition-shadow focus-within:shadow-[inset_0_2px_6px_rgba(8,10,15,0.10),0_0_0_3px_rgba(8,10,15,0.18)] sm:flex-row ${
+                  error ? "border-[#8f2f1d]" : "border-ink"
+                }`}
               >
-                Claim your spot
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </button>
+                <label htmlFor="royal-email" className="sr-only">
+                  Email address
+                </label>
+                <input
+                  id="royal-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setError(null);
+                  }}
+                  placeholder="you@example.com"
+                  aria-invalid={!!error}
+                  aria-describedby={error ? "royal-email-error" : undefined}
+                  className="h-14 min-w-0 flex-1 bg-transparent px-5 text-[15px] text-ink placeholder:text-ink/40 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="group flex h-14 shrink-0 items-center justify-center gap-3 border-t-2 border-ink bg-ink px-8 text-[12px] font-bold uppercase tracking-[0.3em] text-gold transition-colors hover:bg-cosmic-soft sm:border-t-0 sm:border-l-2"
+                >
+                  Claim your spot
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </div>
+              <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.3em] text-ink/55">
+                One email per drop — unsubscribe anytime
+              </p>
             </form>
           )}
           {error && !done && (
             <p
               id="royal-email-error"
               role="alert"
-              className="mt-3 text-[13px] font-medium text-ink"
+              className="mx-auto mt-3 flex w-fit items-center gap-2 border border-ink/40 bg-ink px-4 py-2 text-[13px] font-medium text-cream"
             >
+              <AlertCircle className="size-3.5 text-gold" />
               {error}
             </p>
           )}
