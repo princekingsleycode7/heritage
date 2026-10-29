@@ -168,7 +168,7 @@ function Success({ order }: { order: PlacedOrder }) {
     {
       n: "02",
       title: "Prepared in the atelier",
-      body: "Your crown is cleaned, inspected, and seated in its lined presentation case in Lagos.",
+      body: "Your crown is cleaned, inspected, and seated in its lined presentation case in Okrika, Rivers State.",
     },
     {
       n: "03",

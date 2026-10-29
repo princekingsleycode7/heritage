@@ -25,13 +25,13 @@ const SHOTS = [
   {
     img: "/products/oba-emblem.jpg",
     title: "The Obá Court",
-    place: "Lagos Atelier",
+    place: "Okrika Atelier",
     tall: false,
   },
   {
     img: "/lookbook/story-craft.jpg",
     title: "Gold in Hand",
-    place: "Lagos, NG",
+    place: "Rivers State, NG",
     tall: false,
   },
 ];

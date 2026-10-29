@@ -18,7 +18,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "Imperial Treasures — Crafted for Presence",
   description:
-    "One-of-one imperial crowns and traditional headwear for men, hand-beaded in Lagos. Lagos craft for the diaspora — crafted for presence.",
+    "One-of-one imperial crowns and traditional headwear for men, hand-beaded in Okrika, Rivers State. Niger Delta craft for the diaspora — crafted for presence.",
   keywords: [
     "imperial crowns",
     "beaded crown",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Imperial Treasures — Crafted for Presence",
     description:
-      "One-of-one imperial crowns, hand-beaded in Lagos. Crowned at home, worn worldwide.",
+      "One-of-one imperial crowns, hand-beaded in Okrika, Rivers State. Crowned at home, worn worldwide.",
     siteName: "Imperial Treasures",
     type: "website",
   },

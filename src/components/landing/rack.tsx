@@ -271,7 +271,7 @@ export function CrownRack() {
         className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-cosmic/60 px-6 text-center"
       >
         <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.5em] text-gold">
-          Curated archive — Lagos
+          Curated archive — Okrika, Rivers State
         </p>
         <h2 className="font-serif text-[clamp(3rem,9vw,7.5rem)] font-medium leading-[0.9] text-cream">
           The Crown <span className="italic text-gold">Rack</span>

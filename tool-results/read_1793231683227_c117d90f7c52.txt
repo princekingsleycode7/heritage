@@ -1,0 +1,817 @@
+     1→"use client";
+     2→
+     3→import { useState } from "react";
+     4→import Image from "next/image";
+     5→import Link from "next/link";
+     6→import { AnimatePresence, motion } from "framer-motion";
+     7→import {
+     8→  AlertCircle,
+     9→  ArrowLeft,
+    10→  ArrowRight,
+    11→  Bitcoin,
+    12→  Check,
+    13→  ChevronDown,
+    14→  CreditCard,
+    15→  Loader2,
+    16→  Lock,
+    17→  Package,
+    18→  ShieldCheck,
+    19→  ShoppingBag,
+    20→  Wallet,
+    21→  X,
+    22→} from "lucide-react";
+    23→import { bagSubtotal, useBag } from "@/lib/bag-store";
+    24→import { Eyebrow, Reveal, Sparkle } from "./ui";
+    25→
+    26→const EASE = [0.22, 1, 0.36, 1] as const;
+    27→
+    28→const LABEL =
+    29→  "mb-2 block text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground";
+    30→
+    31→const fieldCls = (error?: string) =>
+    32→  `h-12 w-full border bg-cosmic-soft px-4 text-[15px] text-cream placeholder:text-muted-foreground/50 outline-none transition-colors focus:border-gold/70 ${
+    33→    error ? "border-[#c65b41]" : "border-cosmic-line"
+    34→  }`;
+    35→
+    36→type PayMethod = "card" | "crypto";
+    37→type Coin = "USDT" | "BTC" | "ETH";
+    38→
+    39→type PlacedOrder = {
+    40→  number: string;
+    41→  email: string;
+    42→  method: PayMethod;
+    43→  coin: Coin | null;
+    44→  total: number;
+    45→  pieces: number;
+    46→};
+    47→
+    48→const COUNTRIES = [
+    49→  "Nigeria",
+    50→  "United States",
+    51→  "United Kingdom",
+    52→  "Canada",
+    53→  "Ghana",
+    54→  "South Africa",
+    55→  "Germany",
+    56→  "France",
+    57→  "United Arab Emirates",
+    58→  "Kenya",
+    59→];
+    60→
+    61→/* ── formatting ── */
+    62→const fmtCard = (v: string) =>
+    63→  v
+    64→    .replace(/\D/g, "")
+    65→    .slice(0, 16)
+    66→    .replace(/(\d{4})(?=\d)/g, "$1 ");
+    67→const fmtExpiry = (v: string) => {
+    68→  const d = v.replace(/\D/g, "").slice(0, 4);
+    69→  return d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+    70→};
+    71→
+    72→/* ── small building blocks ── */
+    73→
+    74→function SectionHead({ n, title }: { n: string; title: string }) {
+    75→  return (
+    76→    <div className="mb-6 flex items-baseline gap-4 border-b border-cosmic-line pb-4">
+    77→      <span className="font-serif text-sm italic text-gold/80">{n}</span>
+    78→      <h2 className="text-[12px] font-bold uppercase tracking-[0.35em] text-cream">
+    79→        {title}
+    80→      </h2>
+    81→    </div>
+    82→  );
+    83→}
+    84→
+    85→function Field({
+    86→  label,
+    87→  htmlFor,
+    88→  error,
+    89→  children,
+    90→  className = "",
+    91→}: {
+    92→  label: string;
+    93→  htmlFor: string;
+    94→  error?: string;
+    95→  children: React.ReactNode;
+    96→  className?: string;
+    97→}) {
+    98→  return (
+    99→    <div className={className}>
+   100→      <label htmlFor={htmlFor} className={LABEL}>
+   101→        {label}
+   102→      </label>
+   103→      {children}
+   104→      {error && (
+   105→        <p
+   106→          role="alert"
+   107→          className="mt-1.5 flex items-center gap-1.5 text-[11px] text-[#e07856]"
+   108→        >
+   109→          <AlertCircle className="size-3 shrink-0" />
+   110→          {error}
+   111→        </p>
+   112→      )}
+   113→    </div>
+   114→  );
+   115→}
+   116→
+   117→function PayOption({
+   118→  active,
+   119→  onClick,
+   120→  icon: Icon,
+   121→  title,
+   122→  sub,
+   123→}: {
+   124→  active: boolean;
+   125→  onClick: () => void;
+   126→  icon: React.ElementType;
+   127→  title: string;
+   128→  sub: string;
+   129→}) {
+   130→  return (
+   131→    <button
+   132→      type="button"
+   133→      onClick={onClick}
+   134→      aria-pressed={active}
+   135→      className={`flex flex-col items-start gap-2 border p-4 text-left transition-all duration-300 ${
+   136→        active
+   137→          ? "border-gold bg-gold/10"
+   138→          : "border-cosmic-line bg-cosmic-soft hover:border-gold/40"
+   139→      }`}
+   140→    >
+   141→      <Icon
+   142→        className={`size-5 ${active ? "text-gold" : "text-cream/60"}`}
+   143→        strokeWidth={1.5}
+   144→      />
+   145→      <span
+   146→        className={`text-[12px] font-bold uppercase tracking-[0.25em] ${
+   147→          active ? "text-gold" : "text-cream"
+   148→        }`}
+   149→      >
+   150→        {title}
+   151→      </span>
+   152→      <span className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+   153→        {sub}
+   154→      </span>
+   155→    </button>
+   156→  );
+   157→}
+   158→
+   159→/* ── success — hardcoded confirmation ── */
+   160→
+   161→function Success({ order }: { order: PlacedOrder }) {
+   162→  const steps = [
+   163→    {
+   164→      n: "01",
+   165→      title: "Confirmation & certificate",
+   166→      body: `A receipt and your certificate of origin are on their way to ${order.email}.`,
+   167→    },
+   168→    {
+   169→      n: "02",
+   170→      title: "Prepared in the atelier",
+   171→      body: "Your crown is cleaned, inspected, and seated in its lined presentation case in Lagos.",
+   172→    },
+   173→    {
+   174→      n: "03",
+   175→      title: "Insured courier, door to door",
+   176→      body: "Tracked delivery in 5–9 days — Atlanta, London, Toronto and beyond. Someone 25+ signs for it.",
+   177→    },
+   178→  ];
+   179→
+   180→  return (
+   181→    <section className="relative flex min-h-svh items-center overflow-hidden px-6 pb-24 pt-36 sm:pt-44">
+   182→      <div aria-hidden className="gold-halo absolute inset-0" />
+   183→      <div className="relative mx-auto w-full max-w-2xl text-center">
+   184→        <motion.div
+   185→          initial={{ scale: 0.4, opacity: 0 }}
+   186→          animate={{ scale: 1, opacity: 1 }}
+   187→          transition={{ type: "spring", stiffness: 260, damping: 18 }}
+   188→          className="mx-auto flex size-20 items-center justify-center rounded-full bg-gold shadow-[0_0_70px_rgba(212,177,106,0.4)]"
+   189→        >
+   190→          <Check className="size-9 text-ink" strokeWidth={3} />
+   191→        </motion.div>
+   192→
+   193→        <motion.div
+   194→          initial={{ opacity: 0, y: 24 }}
+   195→          animate={{ opacity: 1, y: 0 }}
+   196→          transition={{ duration: 0.8, delay: 0.15, ease: EASE }}
+   197→        >
+   198→          <p className="mt-10 flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.4em] text-gold">
+   199→            <Sparkle className="size-3" />
+   200→            Order {order.number} — confirmed
+   201→            <Sparkle className="size-3" />
+   202→          </p>
+   203→          <h1 className="mt-6 font-serif text-[clamp(2.6rem,6.5vw,4.8rem)] font-medium leading-[0.95] text-cream">
+   204→            The crown is <span className="italic text-gold">yours</span>
+   205→          </h1>
+   206→          <p className="mx-auto mt-6 max-w-md text-[15px] leading-relaxed text-cream/75">
+   207→            {order.pieces} piece{order.pieces === 1 ? "" : "s"} · ${order.total}{" "}
+   208→            paid via{" "}
+   209→            {order.method === "card"
+   210→              ? "card"
+   211→              : `crypto — ${order.coin}`}
+   212→            . A confirmation is on its way to{" "}
+   213→            <span className="text-gold">{order.email}</span>.
+   214→          </p>
+   215→        </motion.div>
+   216→
+   217→        <div className="mt-12 border-t border-cosmic-line text-left">
+   218→          {steps.map((s, i) => (
+   219→            <Reveal key={s.n} delay={0.2 + i * 0.1}>
+   220→              <div className="flex gap-5 border-b border-cosmic-line py-6">
+   221→                <span className="font-serif text-sm italic text-gold/80">
+   222→                  {s.n}
+   223→                </span>
+   224→                <div>
+   225→                  <h3 className="font-serif text-lg text-cream">{s.title}</h3>
+   226→                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+   227→                    {s.body}
+   228→                  </p>
+   229→                </div>
+   230→              </div>
+   231→            </Reveal>
+   232→          ))}
+   233→        </div>
+   234→
+   235→        <motion.div
+   236→          initial={{ opacity: 0, y: 16 }}
+   237→          animate={{ opacity: 1, y: 0 }}
+   238→          transition={{ duration: 0.8, delay: 0.5, ease: EASE }}
+   239→          className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row"
+   240→        >
+   241→          <Link
+   242→            href="/"
+   243→            className="flex items-center gap-3 bg-gold px-8 py-4 text-[12px] font-bold uppercase tracking-[0.3em] text-ink transition-colors hover:bg-gold-bright"
+   244→          >
+   245→            <ArrowLeft className="size-4" />
+   246→            Back to the house
+   247→          </Link>
+   248→          <Link
+   249→            href="/shop"
+   250→            className="group flex items-center gap-3 border border-gold/40 px-8 py-4 text-[12px] font-bold uppercase tracking-[0.3em] text-gold transition-colors hover:bg-gold/10"
+   251→          >
+   252→            Explore the collection
+   253→            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+   254→          </Link>
+   255→        </motion.div>
+   256→      </div>
+   257→    </section>
+   258→  );
+   259→}
+   260→
+   261→/* ── empty bag ── */
+   262→
+   263→function Empty() {
+   264→  return (
+   265→    <section className="flex min-h-svh flex-col items-center justify-center px-6 pb-24 pt-36 text-center">
+   266→      <motion.div
+   267→        initial={{ opacity: 0, scale: 0.9 }}
+   268→        animate={{ opacity: 1, scale: 1 }}
+   269→        transition={{ duration: 0.7, ease: EASE }}
+   270→      >
+   271→        <div className="mx-auto flex size-20 items-center justify-center border border-cosmic-line bg-cosmic-soft">
+   272→          <ShoppingBag className="size-8 text-gold/50" strokeWidth={1.25} />
+   273→        </div>
+   274→        <h1 className="mt-8 font-serif text-[clamp(2.2rem,5vw,3.6rem)] font-medium leading-[1] text-cream">
+   275→          Your bag is <span className="italic text-gold">empty</span>
+   276→        </h1>
+   277→        <p className="mx-auto mt-5 max-w-sm text-[15px] leading-relaxed text-muted-foreground">
+   278→          The rack, however, is full — five one-of-one crowns, one of each.
+   279→          When a piece finds its owner, it never returns.
+   280→        </p>
+   281→        <Link
+   282→          href="/shop"
+   283→          className="group mx-auto mt-10 flex w-fit items-center gap-3 bg-gold px-8 py-4 text-[12px] font-bold uppercase tracking-[0.3em] text-ink transition-colors hover:bg-gold-bright"
+   284→        >
+   285→          Explore the collection
+   286→          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+   287→        </Link>
+   288→      </motion.div>
+   289→    </section>
+   290→  );
+   291→}
+   292→
+   293→/* ── main checkout ── */
+   294→
+   295→export function CheckoutContent() {
+   296→  const items = useBag((s) => s.items);
+   297→  const removeFromBag = useBag((s) => s.removeFromBag);
+   298→  const clearBag = useBag((s) => s.clearBag);
+   299→
+   300→  const subtotal = bagSubtotal(items);
+   301→
+   302→  const [email, setEmail] = useState("");
+   303→  const [name, setName] = useState("");
+   304→  const [phone, setPhone] = useState("");
+   305→  const [address, setAddress] = useState("");
+   306→  const [city, setCity] = useState("");
+   307→  const [country, setCountry] = useState("");
+   308→  const [pay, setPay] = useState<PayMethod>("card");
+   309→  const [coin, setCoin] = useState<Coin>("USDT");
+   310→  const [cardNumber, setCardNumber] = useState("");
+   311→  const [expiry, setExpiry] = useState("");
+   312→  const [cvc, setCvc] = useState("");
+   313→  const [cardName, setCardName] = useState("");
+   314→  const [errors, setErrors] = useState<Record<string, string>>({});
+   315→  const [placing, setPlacing] = useState(false);
+   316→  const [placedOrder, setPlacedOrder] = useState<PlacedOrder | null>(null);
+   317→
+   318→  const validate = () => {
+   319→    const e: Record<string, string> = {};
+   320→    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+   321→      e.email = "Enter a valid email — the confirmation needs it.";
+   322→    if (name.trim().length < 2) e.name = "The name the courier should ask for.";
+   323→    if (phone.replace(/\D/g, "").length < 7)
+   324→      e.phone = "Enter a reachable phone number.";
+   325→    if (address.trim().length < 4) e.address = "Where should the crown land?";
+   326→    if (city.trim().length < 2) e.city = "Required for the courier.";
+   327→    if (!country) e.country = "Select a country.";
+   328→    if (pay === "card") {
+   329→      if (cardNumber.replace(/\s/g, "").length < 12)
+   330→        e.cardNumber = "Enter the full card number.";
+   331→      if (!/^\d{2}\/\d{2}$/.test(expiry)) e.expiry = "Use MM/YY.";
+   332→      if (cvc.length < 3) e.cvc = "3–4 digits.";
+   333→      if (cardName.trim().length < 2) e.cardName = "Name on the card.";
+   334→    }
+   335→    return e;
+   336→  };
+   337→
+   338→  const submit = (ev: React.FormEvent) => {
+   339→    ev.preventDefault();
+   340→    const e = validate();
+   341→    setErrors(e);
+   342→    if (Object.keys(e).length > 0) return;
+   343→    setPlacing(true);
+   344→    // Demo checkout — no processor wired up yet, so we confirm after a beat
+   345→    window.setTimeout(() => {
+   346→      setPlacedOrder({
+   347→        number: "IT-2026-0042",
+   348→        email: email.trim(),
+   349→        method: pay,
+   350→        coin: pay === "crypto" ? coin : null,
+   351→        total: subtotal,
+   352→        pieces: items.length,
+   353→      });
+   354→      clearBag();
+   355→      setPlacing(false);
+   356→      window.scrollTo({ top: 0 });
+   357→    }, 1200);
+   358→  };
+   359→
+   360→  if (placedOrder) return <Success order={placedOrder} />;
+   361→  if (items.length === 0) return <Empty />;
+   362→
+   363→  return (
+   364→    <section className="relative overflow-hidden px-6 pb-24 pt-36 sm:px-10 sm:pt-44">
+   365→      <span
+   366→        aria-hidden
+   367→        className="text-ghost-faint pointer-events-none absolute -top-8 right-4 hidden select-none font-serif text-[15rem] font-bold leading-none lg:block"
+   368→      >
+   369→        IT
+   370→      </span>
+   371→
+   372→      <div className="mx-auto max-w-[1200px]">
+   373→        {/* Header */}
+   374→        <Reveal>
+   375→          <Eyebrow index="IT" label="The Checkout" />
+   376→          <h1 className="mt-6 max-w-3xl font-serif text-[clamp(2.8rem,6.5vw,5.2rem)] font-medium leading-[0.95] text-cream">
+   377→            Seal the <span className="italic text-gold">order</span>
+   378→          </h1>
+   379→          <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-cream/75">
+   380→            White-glove from here — insured courier, lined presentation case,
+   381→            certificate of origin. One-of-ones are reserved the moment your
+   382→            order is placed.
+   383→          </p>
+   384→        </Reveal>
+   385→
+   386→        <div className="mt-14 grid gap-14 lg:grid-cols-[1fr_400px] lg:gap-16">
+   387→          {/* ── Form ── */}
+   388→          <form id="checkout-form" onSubmit={submit} noValidate className="min-w-0">
+   389→            {/* 01 — Contact */}
+   390→            <Reveal>
+   391→              <SectionHead n="01" title="Contact" />
+   392→              <Field
+   393→                label="Email address"
+   394→                htmlFor="co-email"
+   395→                error={errors.email}
+   396→              >
+   397→                <input
+   398→                  id="co-email"
+   399→                  type="email"
+   400→                  autoComplete="email"
+   401→                  value={email}
+   402→                  onChange={(e) => {
+   403→                    setEmail(e.target.value);
+   404→                    setErrors((p) => ({ ...p, email: "" }));
+   405→                  }}
+   406→                  placeholder="you@example.com"
+   407→                  className={fieldCls(errors.email)}
+   408→                />
+   409→              </Field>
+   410→            </Reveal>
+   411→
+   412→            {/* 02 — Delivery */}
+   413→            <Reveal delay={0.05} className="mt-14">
+   414→              <SectionHead n="02" title="Delivery" />
+   415→              <div className="grid gap-5 sm:grid-cols-2">
+   416→                <Field label="Full name" htmlFor="co-name" error={errors.name}>
+   417→                  <input
+   418→                    id="co-name"
+   419→                    autoComplete="name"
+   420→                    value={name}
+   421→                    onChange={(e) => {
+   422→                      setName(e.target.value);
+   423→                      setErrors((p) => ({ ...p, name: "" }));
+   424→                    }}
+   425→                    placeholder="Adebayo Johnson"
+   426→                    className={fieldCls(errors.name)}
+   427→                  />
+   428→                </Field>
+   429→                <Field
+   430→                  label="Phone number"
+   431→                  htmlFor="co-phone"
+   432→                  error={errors.phone}
+   433→                >
+   434→                  <input
+   435→                    id="co-phone"
+   436→                    type="tel"
+   437→                    autoComplete="tel"
+   438→                    value={phone}
+   439→                    onChange={(e) => {
+   440→                      setPhone(e.target.value);
+   441→                      setErrors((p) => ({ ...p, phone: "" }));
+   442→                    }}
+   443→                    placeholder="+1 404 000 0000"
+   444→                    className={fieldCls(errors.phone)}
+   445→                  />
+   446→                </Field>
+   447→                <Field
+   448→                  label="Street address"
+   449→                  htmlFor="co-address"
+   450→                  error={errors.address}
+   451→                  className="sm:col-span-2"
+   452→                >
+   453→                  <input
+   454→                    id="co-address"
+   455→                    autoComplete="street-address"
+   456→                    value={address}
+   457→                    onChange={(e) => {
+   458→                      setAddress(e.target.value);
+   459→                      setErrors((p) => ({ ...p, address: "" }));
+   460→                    }}
+   461→                    placeholder="2210 Peachtree Rd NW, Apt 4"
+   462→                    className={fieldCls(errors.address)}
+   463→                  />
+   464→                </Field>
+   465→                <Field label="City" htmlFor="co-city" error={errors.city}>
+   466→                  <input
+   467→                    id="co-city"
+   468→                    autoComplete="address-level2"
+   469→                    value={city}
+   470→                    onChange={(e) => {
+   471→                      setCity(e.target.value);
+   472→                      setErrors((p) => ({ ...p, city: "" }));
+   473→                    }}
+   474→                    placeholder="Atlanta"
+   475→                    className={fieldCls(errors.city)}
+   476→                  />
+   477→                </Field>
+   478→                <Field
+   479→                  label="Country"
+   480→                  htmlFor="co-country"
+   481→                  error={errors.country}
+   482→                >
+   483→                  <div className="relative">
+   484→                    <select
+   485→                      id="co-country"
+   486→                      autoComplete="country-name"
+   487→                      value={country}
+   488→                      onChange={(e) => {
+   489→                        setCountry(e.target.value);
+   490→                        setErrors((p) => ({ ...p, country: "" }));
+   491→                      }}
+   492→                      className={`${fieldCls(errors.country)} appearance-none pr-10 ${
+   493→                        country ? "text-cream" : "text-muted-foreground/50"
+   494→                      }`}
+   495→                    >
+   496→                      <option value="" disabled>
+   497→                        Select country
+   498→                      </option>
+   499→                      {COUNTRIES.map((c) => (
+   500→                        <option key={c} value={c} className="bg-cosmic">
+   501→                          {c}
+   502→                        </option>
+   503→                      ))}
+   504→                    </select>
+   505→                    <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-gold/70" />
+   506→                  </div>
+   507→                </Field>
+   508→              </div>
+   509→            </Reveal>
+   510→
+   511→            {/* 03 — Payment */}
+   512→            <Reveal delay={0.1} className="mt-14">
+   513→              <SectionHead n="03" title="Payment" />
+   514→              <div className="grid grid-cols-2 gap-3">
+   515→                <PayOption
+   516→                  active={pay === "card"}
+   517→                  onClick={() => setPay("card")}
+   518→                  icon={CreditCard}
+   519→                  title="Card"
+   520→                  sub="Visa · Mastercard · Amex"
+   521→                />
+   522→                <PayOption
+   523→                  active={pay === "crypto"}
+   524→                  onClick={() => setPay("crypto")}
+   525→                  icon={Bitcoin}
+   526→                  title="Crypto"
+   527→                  sub="USDT · BTC · ETH"
+   528→                />
+   529→              </div>
+   530→
+   531→              <div className="mt-6">
+   532→                <AnimatePresence mode="wait" initial={false}>
+   533→                  {pay === "card" ? (
+   534→                    <motion.div
+   535→                      key="card"
+   536→                      initial={{ opacity: 0, y: 12 }}
+   537→                      animate={{ opacity: 1, y: 0 }}
+   538→                      exit={{ opacity: 0, y: -12 }}
+   539→                      transition={{ duration: 0.35, ease: EASE }}
+   540→                      className="grid gap-5"
+   541→                    >
+   542→                      <Field
+   543→                        label="Card number"
+   544→                        htmlFor="co-card"
+   545→                        error={errors.cardNumber}
+   546→                      >
+   547→                        <input
+   548→                          id="co-card"
+   549→                          inputMode="numeric"
+   550→                          autoComplete="cc-number"
+   551→                          value={cardNumber}
+   552→                          onChange={(e) => {
+   553→                            setCardNumber(fmtCard(e.target.value));
+   554→                            setErrors((p) => ({ ...p, cardNumber: "" }));
+   555→                          }}
+   556→                          placeholder="4242 4242 4242 4242"
+   557→                          className={fieldCls(errors.cardNumber)}
+   558→                        />
+   559→                      </Field>
+   560→                      <div className="grid grid-cols-2 gap-5">
+   561→                        <Field
+   562→                          label="Expiry"
+   563→                          htmlFor="co-expiry"
+   564→                          error={errors.expiry}
+   565→                        >
+   566→                          <input
+   567→                            id="co-expiry"
+   568→                            inputMode="numeric"
+   569→                            autoComplete="cc-exp"
+   570→                            value={expiry}
+   571→                            onChange={(e) => {
+   572→                              setExpiry(fmtExpiry(e.target.value));
+   573→                              setErrors((p) => ({ ...p, expiry: "" }));
+   574→                            }}
+   575→                            placeholder="MM/YY"
+   576→                            className={fieldCls(errors.expiry)}
+   577→                          />
+   578→                        </Field>
+   579→                        <Field
+   580→                          label="CVC"
+   581→                          htmlFor="co-cvc"
+   582→                          error={errors.cvc}
+   583→                        >
+   584→                          <input
+   585→                            id="co-cvc"
+   586→                            inputMode="numeric"
+   587→                            autoComplete="cc-csc"
+   588→                            value={cvc}
+   589→                            onChange={(e) => {
+   590→                              setCvc(e.target.value.replace(/\D/g, "").slice(0, 4));
+   591→                              setErrors((p) => ({ ...p, cvc: "" }));
+   592→                            }}
+   593→                            placeholder="•••"
+   594→                            className={fieldCls(errors.cvc)}
+   595→                          />
+   596→                        </Field>
+   597→                      </div>
+   598→                      <Field
+   599→                        label="Name on card"
+   600→                        htmlFor="co-cardname"
+   601→                        error={errors.cardName}
+   602→                      >
+   603→                        <input
+   604→                          id="co-cardname"
+   605→                          autoComplete="cc-name"
+   606→                          value={cardName}
+   607→                          onChange={(e) => {
+   608→                            setCardName(e.target.value);
+   609→                            setErrors((p) => ({ ...p, cardName: "" }));
+   610→                          }}
+   611→                          placeholder="As printed on the card"
+   612→                          className={fieldCls(errors.cardName)}
+   613→                        />
+   614→                      </Field>
+   615→                    </motion.div>
+   616→                  ) : (
+   617→                    <motion.div
+   618→                      key="crypto"
+   619→                      initial={{ opacity: 0, y: 12 }}
+   620→                      animate={{ opacity: 1, y: 0 }}
+   621→                      exit={{ opacity: 0, y: -12 }}
+   622→                      transition={{ duration: 0.35, ease: EASE }}
+   623→                    >
+   624→                      <p className={LABEL}>Select coin</p>
+   625→                      <div className="flex flex-wrap gap-2">
+   626→                        {(["USDT", "BTC", "ETH"] as Coin[]).map((c) => (
+   627→                          <button
+   628→                            key={c}
+   629→                            type="button"
+   630→                            onClick={() => setCoin(c)}
+   631→                            aria-pressed={coin === c}
+   632→                            className={`border px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.25em] transition-colors ${
+   633→                              coin === c
+   634→                                ? "border-gold bg-gold text-ink"
+   635→                                : "border-cosmic-line text-cream/70 hover:border-gold/40"
+   636→                            }`}
+   637→                          >
+   638→                            {c}
+   639→                          </button>
+   640→                        ))}
+   641→                      </div>
+   642→                      <div className="mt-5 flex gap-3 border border-gold/30 bg-gold/5 p-4 text-[13px] leading-relaxed text-cream/75">
+   643→                        <Wallet
+   644→                          className="mt-0.5 size-4 shrink-0 text-gold"
+   645→                          strokeWidth={1.5}
+   646→                        />
+   647→                        <p>
+   648→                          Place the order and we&apos;ll email a payment
+   649→                          request for{" "}
+   650→                          <span className="text-gold">${subtotal}</span> to{" "}
+   651→                          <span className="text-gold">
+   652→                            {email.trim() || "your inbox"}
+   653→                          </span>
+   654→                          . Pay from any wallet — the crown is reserved for 45
+   655→                          minutes.
+   656→                        </p>
+   657→                      </div>
+   658→                    </motion.div>
+   659→                  )}
+   660→                </AnimatePresence>
+   661→              </div>
+   662→            </Reveal>
+   663→
+   664→            {/* mobile pay button — the aside button is hidden below lg */}
+   665→            <div className="mt-10 lg:hidden">
+   666→              <PayButton
+   667→                placing={placing}
+   668→                subtotal={subtotal}
+   669→              />
+   670→              <p className="mt-4 flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+   671→                <ShieldCheck className="size-3.5 text-gold/70" />
+   672→                Demo checkout — nothing is charged
+   673→              </p>
+   674→            </div>
+   675→          </form>
+   676→
+   677→          {/* ── Order summary ── */}
+   678→          <aside className="h-fit min-w-0 lg:sticky lg:top-28">
+   679→            <div className="border border-cosmic-line bg-cosmic-soft/60 p-6 sm:p-8">
+   680→              <p className="flex items-baseline justify-between">
+   681→                <span className="text-[11px] font-bold uppercase tracking-[0.35em] text-gold">
+   682→                  Your crowns
+   683→                </span>
+   684→                <span className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+   685→                  {items.length} piece{items.length === 1 ? "" : "s"}
+   686→                </span>
+   687→              </p>
+   688→
+   689→              <ul className="mt-6">
+   690→                <AnimatePresence initial={false}>
+   691→                  {items.map((item) => (
+   692→                    <motion.li
+   693→                      key={item.id}
+   694→                      layout
+   695→                      initial={{ opacity: 0, y: -8 }}
+   696→                      animate={{ opacity: 1, y: 0 }}
+   697→                      exit={{
+   698→                        opacity: 0,
+   699→                        x: 24,
+   700→                        transition: { duration: 0.25 },
+   701→                      }}
+   702→                      transition={{ duration: 0.35, ease: EASE }}
+   703→                      className="flex gap-4 border-b border-cosmic-line/70 py-5 first:pt-0 last:border-0 last:pb-0"
+   704→                    >
+   705→                      <div className="relative aspect-[4/5] w-16 shrink-0 overflow-hidden border border-cosmic-line bg-cosmic">
+   706→                        <Image
+   707→                          src={item.img}
+   708→                          alt={item.name}
+   709→                          fill
+   710→                          sizes="64px"
+   711→                          className="object-cover"
+   712→                        />
+   713→                      </div>
+   714→                      <div className="min-w-0 flex-1">
+   715→                        <p className="truncate font-serif text-[15px] text-cream">
+   716→                          {item.name}
+   717→                        </p>
+   718→                        <p className="mt-1 truncate text-[10px] uppercase tracking-[0.15em] text-muted-foreground">
+   719→                          {item.lineage}
+   720→                        </p>
+   721→                        <button
+   722→                          type="button"
+   723→                          onClick={() => removeFromBag(item.id)}
+   724→                          className="mt-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-[#e07856]"
+   725→                        >
+   726→                          <X className="size-3" />
+   727→                          Remove
+   728→                        </button>
+   729→                      </div>
+   730→                      <p className="font-serif text-[15px] text-gold">
+   731→                        ${item.price}
+   732→                      </p>
+   733→                    </motion.li>
+   734→                  ))}
+   735→                </AnimatePresence>
+   736→              </ul>
+   737→
+   738→              <dl className="mt-8 space-y-3 border-t border-cosmic-line pt-6 text-sm">
+   739→                <div className="flex items-baseline justify-between">
+   740→                  <dt className="text-muted-foreground">Subtotal</dt>
+   741→                  <dd className="text-cream">${subtotal}</dd>
+   742→                </div>
+   743→                <div className="flex items-baseline justify-between">
+   744→                  <dt className="text-muted-foreground">
+   745→                    Shipping — insured, worldwide
+   746→                  </dt>
+   747→                  <dd className="font-serif italic text-gold">
+   748→                    Complimentary
+   749→                  </dd>
+   750→                </div>
+   751→                <div className="flex items-baseline justify-between border-t border-cosmic-line pt-4">
+   752→                  <dt className="text-[11px] font-bold uppercase tracking-[0.3em] text-cream">
+   753→                    Total
+   754→                  </dt>
+   755→                  <dd className="font-serif text-2xl text-gold">${subtotal}</dd>
+   756→                </div>
+   757→              </dl>
+   758→
+   759→              <div className="mt-8 hidden lg:block">
+   760→                <PayButton placing={placing} subtotal={subtotal} />
+   761→                <p className="mt-4 flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+   762→                  <ShieldCheck className="size-3.5 text-gold/70" />
+   763→                  Demo checkout — nothing is charged
+   764→                </p>
+   765→              </div>
+   766→
+   767→              <ul className="mt-6 space-y-2.5 border-t border-cosmic-line pt-6">
+   768→                <li className="flex items-center gap-3 text-[11px] text-cream/70">
+   769→                  <Package className="size-3.5 shrink-0 text-gold/70" strokeWidth={1.5} />
+   770→                  Presentation case + certificate of origin
+   771→                </li>
+   772→                <li className="flex items-center gap-3 text-[11px] text-cream/70">
+   773→                  <ShieldCheck className="size-3.5 shrink-0 text-gold/70" strokeWidth={1.5} />
+   774→                  Insured door-to-door courier
+   775→                </li>
+   776→                <li className="flex items-center gap-3 text-[11px] text-cream/70">
+   777→                  <Lock className="size-3.5 shrink-0 text-gold/70" strokeWidth={1.5} />
+   778→                  Card &amp; crypto accepted
+   779→                </li>
+   780→              </ul>
+   781→            </div>
+   782→          </aside>
+   783→        </div>
+   784→      </div>
+   785→    </section>
+   786→  );
+   787→}
+   788→
+   789→function PayButton({
+   790→  placing,
+   791→  subtotal,
+   792→}: {
+   793→  placing: boolean;
+   794→  subtotal: number;
+   795→}) {
+   796→  return (
+   797→    <button
+   798→      type="submit"
+   799→      form="checkout-form"
+   800→      disabled={placing}
+   801→      className="flex w-full items-center justify-center gap-3 bg-gold py-4 text-[12px] font-bold uppercase tracking-[0.3em] text-ink transition-colors hover:bg-gold-bright disabled:cursor-wait disabled:opacity-80"
+   802→    >
+   803→      {placing ? (
+   804→        <>
+   805→          <Loader2 className="size-4 animate-spin" />
+   806→          Sealing your order…
+   807→        </>
+   808→      ) : (
+   809→        <>
+   810→          <Lock className="size-3.5" />
+   811→          Complete the order — ${subtotal}
+   812→        </>
+   813→      )}
+   814→    </button>
+   815→  );
+   816→}
+   817→

@@ -69,7 +69,7 @@ export function Hero() {
         aria-hidden
         className="text-ghost-gold writing-vertical pointer-events-none absolute left-3 top-24 hidden select-none text-[11px] font-medium uppercase tracking-[0.5em] lg:block"
       >
-        Est. MMXXVI — Lagos
+        Okrika — Rivers State
       </span>
 
       {/* ── Left column: headline → mobile portrait → copy + CTAs ── */}
@@ -135,9 +135,9 @@ export function Hero() {
             {...fadeUp(0.8)}
             className="text-[15px] leading-relaxed text-cream/80"
           >
-            One-of-one royal crowns, hand-beaded in our Lagos atelier —
-            traditional headwear for men of presence. Crowned in Lagos, worn
-            from Atlanta to London.
+            One-of-one royal crowns, hand-beaded in our Okrika atelier,
+            Rivers State — traditional headwear for men of presence. Crowned
+            in the Niger Delta, worn from London to Atlanta.
           </motion.p>
 
           <motion.nav
@@ -202,9 +202,9 @@ const MARQUEE_ITEMS = [
   "Imperial Treasures",
   "Crafted for presence",
   "One-of-one crowns",
-  "Hand-finished in Lagos",
+  "Hand-finished in Okrika",
   "Ships worldwide",
-  "Est. MMXXVI",
+  "Est. 1989",
 ];
 
 export function GoldMarquee() {

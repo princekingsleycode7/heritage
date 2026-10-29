@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AlertCircle, ArrowRight, Check, Instagram, Twitter, Youtube } from "lucide-react";
 import { motion } from "framer-motion";
@@ -159,12 +160,21 @@ export function Footer() {
         {/* Columns */}
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           <div className="col-span-2 sm:col-span-1">
+            <span className="relative mb-4 block size-14 overflow-hidden rounded-full ring-1 ring-gold/35">
+              <Image
+                src="/brand/logo-mark.png"
+                alt=""
+                fill
+                sizes="56px"
+                className="object-cover"
+              />
+            </span>
             <p className="font-serif text-lg tracking-[0.16em] text-cream">
               IMPERIAL TREASURES
             </p>
             <p className="mt-3 max-w-[26ch] text-[13px] leading-relaxed text-muted-foreground">
               Imperial crowns and traditional headwear for men, hand-beaded in
-              Lagos. Crafted for presence.
+              Okrika, Rivers State. Crafted for presence.
             </p>
             <div className="mt-6 flex items-center gap-4 text-cream/70">
               <a
@@ -223,7 +233,7 @@ export function Footer() {
 
         {/* Bottom row */}
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-cosmic-line pt-8 text-[11px] uppercase tracking-[0.25em] text-muted-foreground sm:flex-row">
-          <p>© 2026 Imperial Treasures — Lagos · Atlanta · London</p>
+          <p>© 2026 Imperial Treasures — Okrika · Rivers State · Worldwide</p>
           <p className="flex items-center gap-2">
             <Sparkle className="size-3 text-gold" />
             Crafted for presence

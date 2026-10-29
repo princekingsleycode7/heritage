@@ -18,7 +18,7 @@ const SERVICE = [
   {
     icon: Plane,
     title: "Ships worldwide from Rivers State",
-    body: "Tracked delivery in 5–9 days, insured door to door — Lagos, London, Atlanta and beyond.",
+    body: "Tracked delivery in 5–9 days, insured door to door — Rivers State, London, Atlanta and beyond.",
   },
   {
     icon: Package,

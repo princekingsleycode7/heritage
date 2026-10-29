@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Box,
-  Cane,
   Cloud,
   Crown,
   Feather,
@@ -10,6 +9,7 @@ import {
   Layers,
   Package,
   Ruler,
+  Wand,
   Shell,
   Sparkles,
   Star,
@@ -223,7 +223,7 @@ export const PRODUCTS: Product[] = [
     details: [
       { label: "Shell Appliqué", note: "Cowries and cut shells, laid and set by hand into motifs.", icon: Shell },
       { label: "Hand-strung Beads", note: "Ivory seed beads on line — dense, even, unbroken.", icon: Hand },
-      { label: "Ceremonial Staff", note: "The matching beaded staff accompanies the crown.", icon: Cane },
+      { label: "Ceremonial Staff", note: "The matching beaded staff accompanies the crown.", icon: Wand },
       { label: "Feather-light Build", note: "Structured for ceremony, weighted for comfort.", icon: Feather },
     ],
     colorsNote: "Commissioned in other colourways on request.",
@@ -406,7 +406,7 @@ export const PRODUCTS: Product[] = [
     details: [
       { label: "Pale Jade Beadwork", note: "Sea-foam beads, hand-strung in dense, even passes.", icon: Gem },
       { label: "Orb Finial", note: "The beaded orb — the house's mark of continuity.", icon: Crown },
-      { label: "Matching Beaded Staff", note: "A full-length staff in the same hand-strung jade.", icon: Cane },
+      { label: "Matching Beaded Staff", note: "A full-length staff in the same hand-strung jade.", icon: Wand },
       { label: "Presentation Chest", note: "A tasselled royal-blue chest for keeping and passing on.", icon: Package },
     ],
     colorsNote: "Commissioned in other colourways on request.",

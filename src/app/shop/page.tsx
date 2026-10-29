@@ -7,7 +7,7 @@ import { ShopContent } from "@/components/landing/shop";
 export const metadata: Metadata = {
   title: "Shop the Collection — Imperial Treasures",
   description:
-    "Browse the full Imperial Register — five one-of-one royal crowns for men, hand-beaded in Lagos and shipped worldwide.",
+    "Browse the full Imperial Register — one-of-one royal crowns for men, hand-beaded in Okrika, Rivers State, and shipped worldwide.",
 };
 
 export default function ShopPage() {

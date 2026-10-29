@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, ShoppingBag } from "lucide-react";
@@ -19,7 +20,7 @@ const MENU_LINKS = [
   { label: "The Shop", href: "/shop", note: "Browse every crown" },
   { label: "The Drop", href: "#drop", note: "This season's crowns" },
   { label: "The Crown Rack", href: "#rack", note: "Every crown on one rail" },
-  { label: "Our Heritage", href: "#heritage", note: "Lagos hands, gold thread" },
+  { label: "Our Heritage", href: "#heritage", note: "Okrika hands, gold thread" },
   { label: "Lookbook", href: "#lookbook", note: "FW26 — Diaspora Royalty" },
   { label: "Voices", href: "#voices", note: "From the community" },
   { label: "Join the Line", href: "#join", note: "First access, always" },
@@ -115,15 +116,31 @@ export function Nav() {
             >
               <div className="flex h-full flex-col">
                 <SheetHeader className="border-b border-cosmic-line px-7 py-6 text-left">
-                  <SheetTitle className="whitespace-nowrap font-serif text-lg tracking-[0.18em] text-cream sm:text-xl">
-                    IMPERIAL TREASURES
+                  <SheetTitle className="sr-only">
+                    Imperial Treasures — site menu
                   </SheetTitle>
                   <SheetDescription className="sr-only">
                     Site navigation menu
                   </SheetDescription>
-                  <p className="mt-1 font-serif text-[13px] italic tracking-wide text-gold">
-                    Crafted for presence.
-                  </p>
+                  <div className="flex items-center gap-4">
+                    <span className="relative block size-14 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/35">
+                      <Image
+                        src="/brand/logo-mark.png"
+                        alt="Imperial Treasures emblem — a father and son crafting a golden crown"
+                        fill
+                        sizes="56px"
+                        className="object-cover"
+                      />
+                    </span>
+                    <span>
+                      <span className="block whitespace-nowrap font-serif text-lg tracking-[0.18em] text-cream sm:text-xl">
+                        IMPERIAL TREASURES
+                      </span>
+                      <span className="mt-1 block font-serif text-[13px] italic tracking-wide text-gold">
+                        Crafted for presence.
+                      </span>
+                    </span>
+                  </div>
                 </SheetHeader>
                 <ul className="flex-1 overflow-y-auto px-7 py-6">
                   {MENU_LINKS.map((link, i) => (
@@ -165,7 +182,7 @@ export function Nav() {
                 )}
                 <div className="border-t border-cosmic-line px-7 py-6">
                   <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
-                    Lagos — Atlanta — London
+                    Okrika — London — Atlanta
                   </p>
                   <p className="mt-2 font-serif text-sm italic text-gold-soft">
                     Hand-finished for presence.
@@ -176,13 +193,24 @@ export function Nav() {
           </Sheet>
         </div>
 
-        {/* Center — wordmark */}
+        {/* Center — house mark + wordmark */}
         <button
           onClick={() => go("#top")}
           aria-label="Imperial Treasures — back to top"
-          className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap font-serif text-[13px] font-semibold tracking-[0.2em] text-cream transition-colors hover:text-gold sm:text-xl sm:tracking-[0.22em]"
+          className="group absolute left-1/2 flex -translate-x-1/2 items-center gap-2.5 whitespace-nowrap"
         >
-          IMPERIAL&nbsp;TREASURES
+          <span className="relative block size-9 shrink-0 overflow-hidden rounded-full ring-1 ring-gold/35 transition-shadow group-hover:shadow-[0_0_16px_rgba(212,177,106,0.35)] sm:size-10">
+            <Image
+              src="/brand/logo-mark.png"
+              alt=""
+              fill
+              sizes="40px"
+              className="object-cover"
+            />
+          </span>
+          <span className="font-serif text-[11px] font-semibold tracking-[0.2em] text-cream transition-colors group-hover:text-gold sm:text-lg sm:tracking-[0.22em]">
+            IMPERIAL&nbsp;TREASURES
+          </span>
         </button>
 
         {/* Right — unified shop/bag slot: Shop until something lands in the
