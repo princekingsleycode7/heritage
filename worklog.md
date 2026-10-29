@@ -91,3 +91,20 @@ Work Log:
 Stage Summary:
 - Shop and cart are now one unified, animated nav control; checkout covers card + crypto with hardcoded confirmation IT-2026-0042
 - Bag persists across reloads; clears on success; one-of-one pieces can't double-add
+
+---
+Task ID: 6
+Agent: Main agent (Z.ai)
+Task: Replace Heritage section with verbatim brand copy + "37 years of crafting crowns" stat; Rivers State correction; founder story; generate missing product gallery images; fix /shop/[slug] 500.
+
+Work Log:
+- Rebuilt src/components/landing/heritage.tsx Heritage section with the client's verbatim "OUR HERITAGE" copy: headline "Rooted in Culture. Crafted for Presence." (gold italic), all 3 paragraphs verbatim (Okrika roots/legacy, royal crowns→accessories craftsmanship, vision beyond borders)
+- Replaced invented stats with grounded numbers: 37 YEARS OF CRAFTING CROWNS / 2 GENERATIONS OF CREATIVITY / 1 ENDURING LEGACY (3-col band; fixed order utility needing flex with flex-col so number renders above label)
+- Added founder signature block: "Founded by master craftsman Kobiri Adoki — carried forward today by his son, Victory Kobiri Adoki Jr." + "TWO GENERATIONS, ONE HOUSE" (gold left-rule, sparkle)
+- Location correction: collage caption chip "Lagos Atelier — 2026" → "The Okrika Atelier — Rivers State"; grep confirmed zero remaining "Lagos" refs in src
+- Generated the 10 missing detail-gallery shots (scripts/gen-gallery.mjs, z-ai image-edit, main product image as reference, 1024x1024, 3-way concurrency + 429 retry): <slug>-angle.png (three-quarter restage) + <slug>-detail.png (macro beadwork) for sovereign, ancestor, coral, crimson, jade → public/products/gallery/
+- FIXED /shop/[slug] 500 "Functions cannot be passed directly to Client Components": details[].icon Lucide components crossed the server→client boundary; added product-detail-client.tsx (client wrapper looks up product by slug client-side; server page passes plain slug, keeps generateStaticParams + generateMetadata)
+- Verified via agent-browser: heritage verbatim copy + stats + founder line (desktop + mobile), /shop/sovereign-ade 200 with gallery tab switch to generated image, ADD TO BAG → nav SHOP→bag badge swap animation, checkout fill → card success IT-2026-0042 ("Prepared in the atelier — Okrika, Rivers State"), hamburger "01 The Shop" → /shop, mobile 390 heritage/stats/shop; zero console/page errors; lint clean; dev.log all 200s
+
+Stage Summary:
+- Heritage now carries the real brand story (verbatim, Okrika/Rivers State, 37 years, two generations) and every product page has a complete 3-shot gallery

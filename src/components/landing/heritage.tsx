@@ -5,10 +5,9 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { Eyebrow, Reveal, Sparkle } from "./ui";
 
 const STATS = [
-  { value: "38", label: "Artisans in the atelier" },
-  { value: "2×", label: "Market rate, always paid" },
-  { value: "12.4k", label: "Crowns shipped worldwide" },
-  { value: "1 of 1", label: "Every single piece" },
+  { value: "37", label: "Years of crafting crowns" },
+  { value: "2", label: "Generations of creativity" },
+  { value: "1", label: "Enduring legacy" },
 ];
 
 export function Heritage() {
@@ -50,7 +49,7 @@ export function Heritage() {
           <div className="absolute left-5 top-5 flex items-center gap-2.5 bg-cosmic/80 px-4 py-2 backdrop-blur">
             <Sparkle className="size-3 text-gold" />
             <span className="text-[10px] font-medium uppercase tracking-[0.3em] text-gold-soft">
-              Lagos Atelier — 2026
+              The Okrika Atelier — Rivers State
             </span>
           </div>
         </Reveal>
@@ -60,40 +59,59 @@ export function Heritage() {
           <Reveal>
             <Eyebrow index="02" label="Our Heritage" />
             <h2 className="mt-5 font-serif text-[clamp(2.4rem,4.5vw,4rem)] font-medium leading-[1.02] text-cream">
-              From Lagos hands to <span className="italic text-gold">your crown</span>
+              Rooted in Culture.{" "}
+              <span className="italic text-gold">Crafted for Presence.</span>
             </h2>
           </Reveal>
 
           <Reveal delay={0.12}>
             <div className="mt-7 space-y-5 text-[15px] leading-relaxed text-cream/75">
               <p>
-                Your grandfather called it fila. Your grandmother tied hers into
-                a gele fit for Sunday best. For centuries the kufi has marked
-                moments that mattered — weddings, naming days, the first prayer
-                of the year. We grew up watching our people take it off at the
-                door, and put it back on like armor.
+                Imperial Treasures is built on a legacy of craftsmanship,
+                cultural heritage, and creativity, with roots in Okrika,
+                Rivers State, Nigeria. What began with the vision and expertise
+                of a master craftsman continues to evolve, preserving
+                traditional knowledge while embracing a global vision.
               </p>
               <p>
-                Imperial Treasures carries that ritual across the water. Every
-                crown is beaded and finished by hand in our Lagos atelier —
-                celestial gold thread, pendants, and emblems cast by jewellers
-                who learned their trade at the bench, not a factory line. No
-                two leave the workshop alike.
+                From royal crowns and traditional headgears to ceremonial
+                staffs and distinctive accessories, we create exceptional
+                pieces inspired by culture, individuality, and timeless
+                craftsmanship. Every creation reflects our commitment to
+                quality, detail, and the art of making pieces that command
+                presence.
               </p>
               <p>
-                And we pay our 38 artisans twice the market rate, because
-                heritage should enrich the hands that hold it. When you wear
-                one of our crowns, you&apos;re not wearing a callback — you&apos;re
-                wearing the source.
+                Our vision extends beyond borders, bringing the richness of
+                African craftsmanship to Nigeria, across Africa, and the
+                world. Through every creation, we honour our heritage,
+                celebrate our artistry, and build a legacy that transcends
+                generations.
               </p>
             </div>
           </Reveal>
 
+          {/* Founder signature — two generations, one house */}
+          <Reveal delay={0.16}>
+              <div className="mt-8 flex items-start gap-4 border-l-2 border-gold/40 pl-5">
+                <Sparkle className="mt-1.5 size-3 shrink-0 text-gold" />
+                <div>
+                  <p className="font-serif text-[15px] italic leading-relaxed text-cream/85">
+                    Founded by master craftsman Kobiri Adoki — carried forward
+                    today by his son, Victory Kobiri Adoki Jr.
+                  </p>
+                  <p className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.3em] text-gold/80">
+                    Two generations, one house
+                  </p>
+                </div>
+              </div>
+          </Reveal>
+
           {/* Stats */}
           <Reveal delay={0.2}>
-            <dl className="mt-10 grid grid-cols-2 gap-px border border-cosmic-line bg-cosmic-line sm:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-3 gap-px border border-cosmic-line bg-cosmic-line">
               {STATS.map((s) => (
-                <div key={s.label} className="bg-cosmic-soft px-5 py-5">
+                <div key={s.label} className="flex flex-col bg-cosmic-soft px-4 py-5 sm:px-5">
                   <dt className="order-2 mt-1.5 block text-[10px] uppercase leading-snug tracking-[0.18em] text-muted-foreground">
                     {s.label}
                   </dt>
