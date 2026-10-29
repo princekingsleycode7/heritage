@@ -4,6 +4,7 @@ import { Drop } from "@/components/landing/drop";
 import { Heritage, Voices } from "@/components/landing/heritage";
 import { Lookbook } from "@/components/landing/lookbook";
 import { CrownRack } from "@/components/landing/rack";
+import { StudsCuffsTeaser } from "@/components/landing/studs-cuffs";
 import { Join, Footer } from "@/components/landing/footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 
@@ -20,6 +21,7 @@ export default function Home() {
           <Heritage />
           <Lookbook />
           <CrownRack />
+          <StudsCuffsTeaser />
           <Voices />
           <Join />
         </main>

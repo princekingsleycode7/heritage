@@ -108,3 +108,19 @@ Work Log:
 
 Stage Summary:
 - Heritage now carries the real brand story (verbatim, Okrika/Rivers State, 37 years, two generations) and every product page has a complete 3-shot gallery
+
+---
+Task ID: 7
+Agent: Main agent (Z.ai)
+Task: Sub product category "STUDS AND CUFFS BY IMPERIAL TREASURES" — brief home teaser + full category section in shop, with its own product line.
+
+Work Log:
+- Created src/lib/accessories.ts: SUBSIDIARY copy constants (eyebrow "Our Subsidiary Brand", teaser + shop copy verbatim from the brief incl. "Both brands share a common heritage but serve different customer needs.") and ACCESSORIES[4]: The Sovereign Cufflinks $120 (Signature), Delta Cowrie Studs $95 (New), The Executive Tie Bar $85, The Royal Presentation Set $240 (Gift ready)
+- scripts/gen-accessories.mjs (z-ai text-to-image, 864x1152, black-velvet/gold brand art direction) → public/products/accessories/sc-{cufflinks,studs,tiebar,giftset}.png; regenerated sc-studs once with explicit cowrie-shell prompt so the photo matches the name (pearl version replaced)
+- New src/components/landing/studs-cuffs.tsx: StudsCuffsTeaser (home, brief — copy left / 3-piece preview right, ghost "S&C" mark, CTA → /shop#studs-and-cuffs) + StudsCuffsShop (full section: verbatim 2-para copy + tagline chip, men&women/gift/ships-worldwide note row, 4 AccessoryCards with badge chips + quick add-to-bag via shared bag store, id=studs-and-cuffs, scroll-mt for anchor)
+- Wired: page.tsx renders <StudsCuffsTeaser/> between CrownRack and Voices; shop.tsx renders <StudsCuffsShop/> between "Numbered, by hand" register and service notes; footer Shop column gains "Studs & Cuffs" → /shop#studs-and-cuffs
+- Fixed mobile figcaption truncation (names wrapped mid-word → leading-snug, no truncate)
+- Verified via agent-browser: desktop teaser (copy/CTA/3 cards), shop category (badges, all 4 cards, cowrie image live), quick-add Delta Cowrie Studs → nav SHOP→bag badge swap ("Shopping bag, 1 item"), checkout shows the $95 line, mobile 390 teaser layout; lint clean, dev.log all 200s, no page errors (one benign next/image LCP warning on the teaser image)
+
+Stage Summary:
+- The subsidiary is a first-class sub category: briefed on the home page, browsable + purchasable in /shop under #studs-and-cuffs, sharing the same animated bag and checkout as the crowns

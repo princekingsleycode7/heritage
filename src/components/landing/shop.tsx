@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Package, Plane, ShieldCheck } from "lucide-react
 import { useToast } from "@/hooks/use-toast";
 import { useBag } from "@/lib/bag-store";
 import { PRODUCTS } from "@/lib/products";
+import { StudsCuffsShop } from "./studs-cuffs";
 import { GoldMarquee } from "./hero";
 import { Eyebrow, Reveal, Sparkle } from "./ui";
 import { ProductCard } from "./product-card";
@@ -188,6 +189,9 @@ export function ShopContent() {
           </div>
         </div>
       </section>
+
+      {/* ── Subsidiary brand: Studs and Cuffs ── */}
+      <StudsCuffsShop />
 
       {/* ── Service notes ── */}
       <section className="bg-cosmic py-20 sm:py-28">
