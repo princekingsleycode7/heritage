@@ -445,7 +445,7 @@ export function ArchiveShelf() {
           <Link
             key={link.label}
             href={link.href}
-            className="font-medium text-cream/70 transition-colors duration-300 hover:text-gold"
+            className="font-medium text-cream/70 transition-colors duration-300 [text-shadow:0_1px_3px_rgba(0,0,0,0.9),0_0_12px_rgba(0,0,0,0.75)] hover:text-gold"
             style={{ fontSize: "max(10px, 0.74vw)" }}
           >
             {link.label}
