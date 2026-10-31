@@ -1,6 +1,7 @@
 import { Nav } from "@/components/landing/nav";
 import { Hero, GoldMarquee } from "@/components/landing/hero";
 import { Drop } from "@/components/landing/drop";
+import { ArchiveShelf } from "@/components/landing/archive-shelf";
 import { Heritage, Voices } from "@/components/landing/heritage";
 import { Lookbook } from "@/components/landing/lookbook";
 import { CrownRack } from "@/components/landing/rack";
@@ -18,6 +19,7 @@ export default function Home() {
           <Hero />
           <GoldMarquee />
           <Drop />
+          <ArchiveShelf />
           <Heritage />
           <Lookbook />
           <CrownRack />

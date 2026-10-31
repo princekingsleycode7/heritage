@@ -158,3 +158,39 @@
     transparent 70%
   );
 }
+
+/* ── Client Archive shelf intros (Folio spec timings) ── */
+.shelf-intro {
+  opacity: 0;
+  transform: translateY(4vh);
+  filter: blur(14px);
+  transition:
+    opacity 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s,
+    transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s,
+    filter 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s;
+}
+.shelf-intro.is-in {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+.shelf-intro-links {
+  opacity: 0;
+  transform: translateY(1.2vh);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.85s,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.85s;
+}
+.shelf-intro-links.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf-intro,
+  .shelf-intro-links {
+    transition: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

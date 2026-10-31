@@ -124,3 +124,20 @@ Work Log:
 
 Stage Summary:
 - The subsidiary is a first-class sub category: briefed on the home page, browsable + purchasable in /shop under #studs-and-cuffs, sharing the same animated bag and checkout as the crowns
+
+---
+Task ID: 8
+Agent: Main agent (Z.ai)
+Task: "The Client Archive" — Folio-style 3D book-shelf section below the Drop crowns row; every cover is one of our own photographs (no repeats), provided sheets used for the extras.
+
+Work Log:
+- Installed three (+@types/three); downloaded the two provided Higgsfield cover sheets (2336x1744, verified) to public/shelf/sheet-a.webp / sheet-b.webp
+- src/lib/shelf-books.ts: manifest of 40 volumes in front-to-back order — 37 unique house photographs (hero, 4 community, 3 lookbook, 6 product register, Bolar x3, archive caps, 4 Studs & Cuffs accessories, 10 gallery restages) + 3 extras sliced from the provided sheets (Paper Moons A17, The Long Field B6, The Glass Garden A9) with the full 18-cell box tables for both sheets; each book gets a spine colour
+- src/components/landing/archive-shelf.tsx ("use client", three lazy-imported in effect): WebGL scene per the Folio spec — ACESFilmic 1.05/sRGB, PMREM RoomEnvironment env .55, key #fff3e4 2.4 + rim #bfd2ff 1.1 + ambient .12, camera fov 19.5 (40 portrait) at (3.6,2.15,7.4) -> lookAt(-1.4,.05,-.6); shared BoxGeometry(1,1.5,.2) with 6-material faces (canvas page-edge textures cream #efe7d6 2px lines, spine colour x.62 MeshPhysical clearcoat, cover roughness .42 clearcoat .55); covers = client images with runtime object-fit:cover UV crop, sheet cells with 3px-gutter-trim repeat/offset math
+- Motion per spec: per-book vertical+forward springs (K=70 C=12.5, 4 substeps, dt cap .05), rotation.x = -v*.012 lean; pointer wave influence exp(-((sx-x)^2+((sy-y)*.55)^2)/s^2), s = max(w,h)*.085, lift .78; intro rise back-to-front (.25 + (N-i)*.035); idle >4s or coarse pointers get the virtual sweep u=(sin(t*.45)+1)/2 between book 37 and 1; pause/resume rendering via IntersectionObserver; prefers-reduced-motion skips intro + wave; full disposal on unmount
+- Wordmark "Treasures" (Playfair, min(30vh,19vw)) + gold overline "IMPERIAL TREASURES — THE CLIENT ARCHIVE" at z1, canvas z2 pointer-events-none (raised books pass in front), clickable quick-link row z3 (New arrivals / The Bolar / Crown rack / Heritage / Lookbook / Studs & Cuffs); WAAPI-spec intros via CSS (blur/translate timings 150ms/850ms)
+- Wired into page.tsx directly below <Drop/> ("below the first row of the crowns"), before Heritage
+- Verified via agent-browser: desktop intro rise + settled composition, cursor wave (books spring up under pointer), idle virtual sweep travelling the row, raised books overlapping wordmark, link click-through to #heritage, mobile 390x844 (fov 40, wrapped links), lint clean, zero console/page errors (benign THREE.Clock deprecation only)
+
+Stage Summary:
+- The shelf between the crowns and the heritage reads as the house in bound volumes: 40 hardcovers, every cover one unique Imperial Treasures photograph, springing to the cursor and sweeping on its own when idle
