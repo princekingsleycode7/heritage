@@ -1,23 +1,32 @@
-import type { LucideIcon } from "lucide-react";
-import {
-  Box,
-  Cloud,
-  Crown,
-  Feather,
-  Gem,
-  Hand,
-  Layers,
-  Package,
-  Ruler,
-  Wand,
-  Shell,
-  Sparkles,
-  Star,
-} from "lucide-react";
+/**
+ * THE IMPERIAL REGISTER — seed catalog.
+ *
+ * This file is the house's canonical SEED data. At runtime the site reads the
+ * catalog through src/lib/catalog.ts, which uses Supabase when its keys are
+ * configured and otherwise falls back to the local JSON file (development
+ * only) — that JSON file is auto-seeded from this list on first run.
+ *
+ * There are no prices here by design: every piece is enquired about and
+ * commissioned personally over WhatsApp (see src/lib/contact.ts).
+ */
 
 export type ProductColor = { name: string; hex: string };
 
 export type GalleryShot = { src: string; label: string; alt: string };
+
+/** A craft-detail row. `icon` is a key of PRODUCT_ICONS (see product-icons.ts). */
+export type ProductDetailRow = { label: string; note: string; icon: string };
+
+export type ProductWorlds = {
+  kicker: string;
+  delta: { title: string; body: string };
+  world: { title: string; body: string };
+};
+
+export type ProductWear = {
+  heritage: { title: string; body: string };
+  corporate: { title: string; body: string };
+};
 
 export type Product = {
   id: string;
@@ -32,18 +41,11 @@ export type Product = {
   /** Full-bleed opening statement — the hook. */
   opening: string;
   /** Dual identity: what the piece is called here vs. everywhere else. */
-  worlds: {
-    kicker: string;
-    delta: { title: string; body: string };
-    world: { title: string; body: string };
-  };
+  worlds: ProductWorlds;
   /** Two ways to wear it — heritage vs. corporate. */
-  wear: {
-    heritage: { title: string; body: string };
-    corporate: { title: string; body: string };
-  };
+  wear: ProductWear;
   /** Craft spec grid. */
-  details: { label: string; note: string; icon: LucideIcon }[];
+  details: ProductDetailRow[];
   colors?: ProductColor[];
   colorsNote?: string;
   /** Closing line — the sign-off band. */
@@ -53,15 +55,7 @@ export type Product = {
   gallery: GalleryShot[];
 };
 
-/**
- * The Imperial Register — the house's full line of men's traditional crowns
- * and headwear. Original, handcrafted pieces from the Okrika atelier in
- * Rivers State, Nigeria — 37 years of craft, two generations.
- *
- * There are no prices here by design: every piece is enquired about and
- * commissioned personally over WhatsApp (see src/lib/contact.ts).
- */
-export const PRODUCTS: Product[] = [
+export const SEED_PRODUCTS: Product[] = [
   {
     id: "imperial-bolar",
     slug: "imperial-bolar",
@@ -95,10 +89,10 @@ export const PRODUCTS: Product[] = [
       },
     },
     details: [
-      { label: "Premium Velvet", note: "Deep-pile velvet, hand-cut and steamed to a soft lustre.", icon: Layers },
-      { label: "Firm Structure", note: "Engineered to hold its line all evening — no slouch, no sag.", icon: Box },
-      { label: "Hand-finished Bow", note: "The house bow, tied and stitched by hand at the atelier.", icon: Feather },
-      { label: "Lightweight Comfort", note: "All presence, no weight — lined for long occasions.", icon: Ruler },
+      { label: "Premium Velvet", note: "Deep-pile velvet, hand-cut and steamed to a soft lustre.", icon: "layers" },
+      { label: "Firm Structure", note: "Engineered to hold its line all evening — no slouch, no sag.", icon: "box" },
+      { label: "Hand-finished Bow", note: "The house bow, tied and stitched by hand at the atelier.", icon: "feather" },
+      { label: "Lightweight Comfort", note: "All presence, no weight — lined for long occasions.", icon: "ruler" },
     ],
     colors: [
       { name: "Imperial Red", hex: "#b01e28" },
@@ -160,10 +154,10 @@ export const PRODUCTS: Product[] = [
       },
     },
     details: [
-      { label: "Hand-knotted Beadwork", note: "Thousands of crystals and beads, set one pass at a time.", icon: Gem },
-      { label: "Velvet Crown Base", note: "Royal blue velvet, blocked and stitched for a firm crown.", icon: Layers },
-      { label: "Amber-cross Finial", note: "The house finial — cast, faceted and set by hand.", icon: Star },
-      { label: "Inner Drawstring Fit", note: "Adjusted to the wearer before it leaves the atelier.", icon: Ruler },
+      { label: "Hand-knotted Beadwork", note: "Thousands of crystals and beads, set one pass at a time.", icon: "gem" },
+      { label: "Velvet Crown Base", note: "Royal blue velvet, blocked and stitched for a firm crown.", icon: "layers" },
+      { label: "Amber-cross Finial", note: "The house finial — cast, faceted and set by hand.", icon: "star" },
+      { label: "Inner Drawstring Fit", note: "Adjusted to the wearer before it leaves the atelier.", icon: "ruler" },
     ],
     colorsNote: "Commissioned in other colourways on request.",
     closing: "Crafted for Presence. Worn Worldwide.",
@@ -220,10 +214,10 @@ export const PRODUCTS: Product[] = [
       },
     },
     details: [
-      { label: "Shell Appliqué", note: "Cowries and cut shells, laid and set by hand into motifs.", icon: Shell },
-      { label: "Hand-strung Beads", note: "Ivory seed beads on line — dense, even, unbroken.", icon: Hand },
-      { label: "Ceremonial Staff", note: "The matching beaded staff accompanies the crown.", icon: Wand },
-      { label: "Feather-light Build", note: "Structured for ceremony, weighted for comfort.", icon: Feather },
+      { label: "Shell Appliqué", note: "Cowries and cut shells, laid and set by hand into motifs.", icon: "shell" },
+      { label: "Hand-strung Beads", note: "Ivory seed beads on line — dense, even, unbroken.", icon: "hand" },
+      { label: "Ceremonial Staff", note: "The matching beaded staff accompanies the crown.", icon: "wand" },
+      { label: "Feather-light Build", note: "Structured for ceremony, weighted for comfort.", icon: "feather" },
     ],
     colorsNote: "Commissioned in other colourways on request.",
     closing: "Crafted for Presence. Worn Worldwide.",
@@ -280,10 +274,10 @@ export const PRODUCTS: Product[] = [
       },
     },
     details: [
-      { label: "Openwork Shell Finial", note: "A crown upon the crown — cut shells in open composition.", icon: Shell },
-      { label: "Fur Brim", note: "A soft halo of fur that frames the face in photographs.", icon: Cloud },
-      { label: "Hand-set Shells", note: "Every shell placed, levelled and secured by hand.", icon: Hand },
-      { label: "Structured but Light", note: "Holds its architecture without weighing on the wearer.", icon: Feather },
+      { label: "Openwork Shell Finial", note: "A crown upon the crown — cut shells in open composition.", icon: "shell" },
+      { label: "Fur Brim", note: "A soft halo of fur that frames the face in photographs.", icon: "cloud" },
+      { label: "Hand-set Shells", note: "Every shell placed, levelled and secured by hand.", icon: "hand" },
+      { label: "Structured but Light", note: "Holds its architecture without weighing on the wearer.", icon: "feather" },
     ],
     colorsNote: "Commissioned in other colourways on request.",
     closing: "Crafted for Presence. Worn Worldwide.",
@@ -340,10 +334,10 @@ export const PRODUCTS: Product[] = [
       },
     },
     details: [
-      { label: "Jewelled Cross Face", note: "The house cross in cut crystal over crimson beads.", icon: Gem },
-      { label: "Crystal Band", note: "A rhinestone band that catches light from every angle.", icon: Sparkles },
-      { label: "Crimson Velvet Dome", note: "Deep red velvet, blocked firm and hand-finished.", icon: Crown },
-      { label: "Comfort-lined Interior", note: "Lined and padded for hours of wear.", icon: Feather },
+      { label: "Jewelled Cross Face", note: "The house cross in cut crystal over crimson beads.", icon: "gem" },
+      { label: "Crystal Band", note: "A rhinestone band that catches light from every angle.", icon: "sparkles" },
+      { label: "Crimson Velvet Dome", note: "Deep red velvet, blocked firm and hand-finished.", icon: "crown" },
+      { label: "Comfort-lined Interior", note: "Lined and padded for hours of wear.", icon: "feather" },
     ],
     colorsNote: "Commissioned in other colourways on request.",
     closing: "Crafted for Presence. Worn Worldwide.",
@@ -400,10 +394,10 @@ export const PRODUCTS: Product[] = [
       },
     },
     details: [
-      { label: "Pale Jade Beadwork", note: "Sea-foam beads, hand-strung in dense, even passes.", icon: Gem },
-      { label: "Orb Finial", note: "The beaded orb — the house's mark of continuity.", icon: Crown },
-      { label: "Matching Beaded Staff", note: "A full-length staff in the same hand-strung jade.", icon: Wand },
-      { label: "Presentation Chest", note: "A tasselled royal-blue chest for keeping and passing on.", icon: Package },
+      { label: "Pale Jade Beadwork", note: "Sea-foam beads, hand-strung in dense, even passes.", icon: "gem" },
+      { label: "Orb Finial", note: "The beaded orb — the house's mark of continuity.", icon: "crown" },
+      { label: "Matching Beaded Staff", note: "A full-length staff in the same hand-strung jade.", icon: "wand" },
+      { label: "Presentation Chest", note: "A tasselled royal-blue chest for keeping and passing on.", icon: "package" },
     ],
     colorsNote: "Commissioned in other colourways on request.",
     closing: "Crafted for Presence. Worn Worldwide.",
@@ -422,13 +416,20 @@ export const PRODUCTS: Product[] = [
       },
       {
         src: "/products/gallery/jade-detail.png",
-        label: "Beadwork, up close",
+        label: "Macro detail",
         alt: "Macro detail of the pale jade seed beadwork and orb finial on the Jade Heirloom Adé",
       },
     ],
   },
 ];
 
-/** Look up a product by its URL slug. */
-export const productBySlug = (slug: string) =>
-  PRODUCTS.find((p) => p.slug === slug);
+/** URL-safe slug from a product name, e.g. "The Royal Adé II" → "the-royal-ade-ii". */
+export function slugify(input: string): string {
+  return input
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "") // strip accents so "Adé" → "ade"
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 80);
+}

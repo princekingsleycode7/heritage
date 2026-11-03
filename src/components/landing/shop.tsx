@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, MessageCircle, Package, Plane, ShieldCheck } from "lucide-react";
 import { waProductInquiry } from "@/lib/contact";
-import { PRODUCTS } from "@/lib/products";
+import type { Product } from "@/lib/products";
 import { StudsCuffsShop } from "./studs-cuffs";
 import { GoldMarquee } from "./hero";
 import { Eyebrow, Reveal, Sparkle } from "./ui";
@@ -27,7 +27,7 @@ const SERVICE = [
   },
 ];
 
-export function ShopContent() {
+export function ShopContent({ products }: { products: Product[] }) {
   return (
     <>
       {/* ── Header ── */}
@@ -47,7 +47,7 @@ export function ShopContent() {
           </Reveal>
           <Reveal delay={0.12}>
             <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-cream/75">
-              The full line of men&apos;s traditional headwear — {PRODUCTS.length}{" "}
+              The full line of men&apos;s traditional headwear — {products.length}{" "}
               pieces, handcrafted in our Okrika atelier on the Niger Delta. One
               of each, registered and numbered. When a piece finds its owner,
               it never returns.
@@ -56,7 +56,7 @@ export function ShopContent() {
           <Reveal delay={0.2}>
             <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
               <span className="flex items-center gap-2">
-                <Sparkle className="size-3 text-gold" /> {String(PRODUCTS.length).padStart(2, "0")} pieces
+                <Sparkle className="size-3 text-gold" /> {String(products.length).padStart(2, "0")} pieces
               </span>
               <span className="flex items-center gap-2">
                 <Sparkle className="size-3 text-gold" /> Made to order
@@ -75,7 +75,7 @@ export function ShopContent() {
       <section className="relative bg-cosmic py-20 sm:py-28">
         <div className="mx-auto max-w-[1500px] px-6 sm:px-10">
           <div className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            {PRODUCTS.map((p, i) => (
+            {products.map((p, i) => (
               <ProductCard
                 key={p.id}
                 product={p}
@@ -128,7 +128,7 @@ export function ShopContent() {
           </Reveal>
 
           <div className="mt-12 border-t border-cosmic-line">
-            {PRODUCTS.map((p, i) => (
+            {products.map((p, i) => (
               <Reveal key={p.id} delay={i * 0.05}>
                 <div className="group grid grid-cols-[auto_1fr_auto] items-center gap-4 border-b border-cosmic-line py-6 transition-colors hover:bg-cosmic sm:grid-cols-[3rem_1fr_1fr_auto_auto] sm:gap-6 sm:px-4">
                   <span className="font-serif text-sm italic text-gold/70">

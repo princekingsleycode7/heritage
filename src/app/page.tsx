@@ -9,8 +9,11 @@ import { CrownRack } from "@/components/landing/rack";
 import { StudsCuffsTeaser } from "@/components/landing/studs-cuffs";
 import { Join, Footer } from "@/components/landing/footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
+import { getProducts } from "@/lib/catalog";
 
-export default function Home() {
+export default async function Home() {
+  const products = await getProducts();
+
   return (
     <SmoothScroll>
       <div className="flex min-h-svh flex-col bg-cosmic text-cream">
@@ -19,12 +22,12 @@ export default function Home() {
         <main className="flex-1">
           <Hero />
           <GoldMarquee />
-          <Drop />
+          <Drop products={products} />
           <ArchiveShelf />
           <RoyalHistory />
           <Heritage />
           <Lookbook />
-          <CrownRack />
+          <CrownRack products={products} />
           <StudsCuffsTeaser />
           <Voices />
           <Join />

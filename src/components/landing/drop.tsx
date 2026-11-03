@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PRODUCTS } from "@/lib/products";
+import type { Product } from "@/lib/products";
 import { Eyebrow, Reveal } from "./ui";
 import { ProductCard } from "./product-card";
 
-const FEATURED = PRODUCTS.slice(0, 4);
-
-export function Drop() {
+export function Drop({ products }: { products: Product[] }) {
+  const FEATURED = products.slice(0, 4);
+  const N = products.length;
   return (
     <section id="drop" className="relative bg-cosmic py-24 sm:py-32">
       <div className="mx-auto max-w-[1500px] px-6 sm:px-10">
@@ -45,7 +45,7 @@ export function Drop() {
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1.5" />
           </Link>
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-            The Imperial Register — five crowns, men only, one of each
+            The Imperial Register — {N} crowns, men only, one of each
           </p>
         </Reveal>
       </div>

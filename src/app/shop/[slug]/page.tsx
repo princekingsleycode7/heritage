@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import { Nav } from "@/components/landing/nav";
 import { Footer } from "@/components/landing/footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
-import { ProductDetailClient } from "@/components/landing/product-detail-client";
-import { PRODUCTS, productBySlug } from "@/lib/products";
+import { ProductDetail } from "@/components/landing/product-detail";
+import { getProductBySlug, getProducts } from "@/lib/catalog";
 
-export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const products = await getProducts();
+  return products.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -16,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = productBySlug(slug);
+  const product = await getProductBySlug(slug);
   if (!product) return { title: "Not found — Imperial Treasures" };
   return {
     title: `${product.name} — Imperial Treasures`,
@@ -35,7 +36,12 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  if (!productBySlug(slug)) notFound();
+  const products = await getProducts();
+  const product = products.find((p) => p.slug === slug);
+  if (!product) notFound();
+
+  const number = products.findIndex((p) => p.slug === slug) + 1;
+  const related = products.filter((p) => p.slug !== slug).slice(0, 3);
 
   return (
     <SmoothScroll>
@@ -43,7 +49,7 @@ export default async function ProductPage({
         <div aria-hidden className="grain-overlay" />
         <Nav />
         <main className="flex-1 pb-20 lg:pb-0">
-          <ProductDetailClient slug={slug} />
+          <ProductDetail product={product} number={number} related={related} />
         </main>
         <Footer />
       </div>

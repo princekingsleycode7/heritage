@@ -7,12 +7,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
 import { waProductInquiry } from "@/lib/contact";
-import { PRODUCTS } from "@/lib/products";
+import type { Product } from "@/lib/products";
 import { Sparkle } from "./ui";
-
-const PIECES = PRODUCTS;
-
-const N = PIECES.length;
 
 /* Intro (0 → INTRO_END) dissolves while the camera dollies in; the rail then
    slides across the remaining timeline so each piece lands dead-centre. */
@@ -23,7 +19,7 @@ function RackItem({
   index,
   active,
 }: {
-  piece: (typeof PIECES)[number];
+  piece: Product;
   index: number;
   active: boolean;
 }) {
@@ -90,7 +86,9 @@ function RackItem({
   );
 }
 
-export function CrownRack() {
+export function CrownRack({ products }: { products: Product[] }) {
+  const PIECES = products;
+  const N = PIECES.length;
   const sectionRef = useRef<HTMLElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
@@ -166,7 +164,12 @@ export function CrownRack() {
     }, section);
 
     return () => ctx.revert();
-  }, []);
+  }, [products]);
+
+  /* Hooks above must always run; below, an empty catalog renders nothing. */
+  if (N === 0) return null;
+
+  const activePiece = PIECES[Math.min(active, N - 1)];
 
   return (
     <section
@@ -263,10 +266,10 @@ export function CrownRack() {
       <div className="absolute inset-x-0 bottom-0 z-30 border-t border-cosmic-line bg-cosmic/85 backdrop-blur-md">
         <div className="mx-auto grid max-w-[1500px] grid-cols-[1fr_auto_1fr] items-stretch gap-2 px-3 py-3 sm:gap-4 sm:px-8">
           <a
-            href={waProductInquiry(PIECES[active].name, PIECES[active].lineage)}
+            href={waProductInquiry(activePiece.name, activePiece.lineage)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Enquire about ${PIECES[active].name} on WhatsApp`}
+            aria-label={`Enquire about ${activePiece.name} on WhatsApp`}
             className="group flex items-center justify-center gap-2.5 bg-gold px-4 py-3.5 text-[10px] font-bold uppercase tracking-[0.25em] text-ink transition-colors hover:bg-gold-bright sm:w-fit sm:justify-self-start sm:px-6 sm:text-[11px] sm:tracking-[0.3em]"
           >
             <MessageCircle

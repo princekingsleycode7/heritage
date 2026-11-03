@@ -141,3 +141,23 @@ Work Log:
 
 Stage Summary:
 - The shelf between the crowns and the heritage reads as the house in bound volumes: 40 hardcovers, every cover one unique Imperial Treasures photograph, springing to the cursor and sweeping on its own when idle
+
+---
+Task ID: 11
+Agent: Main agent (Z.ai)
+Task: Password-protected admin page (/admin) to add/edit/delete catalog products; Supabase as the default database with a JSON-file fallback for development only.
+
+Work Log:
+- Installed @supabase/supabase-js
+- src/lib/products.ts rewritten as SEED catalog: Product.details icon changed from LucideIcon component to string key (icons cannot cross the server->client boundary or live in a DB); slugify() helper added
+- src/lib/product-icons.ts: name->Lucide registry (17 icons) + resolveProductIcon() used by product-detail.tsx (details grid now also skipped when empty)
+- src/lib/catalog.ts ("server-only"): the one data layer for the catalog — getProducts/getProductBySlug/createProduct/updateProduct/deleteProduct + getCatalogSource(); Supabase used as soon as SUPABASE_URL + (SERVICE_ROLE|ANON) key exist, JSON file data/products.json otherwise (auto-seeded on first read); if Supabase is configured but unreachable it warns and falls back to JSON; normalizeProduct() fills house defaults for partial admin products; slug uniqueness enforced
+- src/lib/admin-auth.ts: password from ADMIN_PASSWORD (dev fallback imperial-admin + warning banners), HMAC-SHA256-signed httpOnly session cookie (7d), constant-time checks
+- API (all nodejs runtime, auth-guarded): /api/admin/login|logout, /api/admin/products (GET/POST), /api/admin/products/[id] (PATCH/DELETE) — each mutation revalidatePath("/"), ("/shop"), ("/shop/[slug]", "page"); /api/admin/upload (Supabase Storage bucket product-images in prod, data/uploads + /api/uploads/[name] server route in dev); /api/admin/products guards via src/lib/admin-api.ts
+- /admin (force-dynamic, noindex): server component picks AdminLogin vs AdminDashboard; dashboard = source pill (Supabase / Local JSON—dev), dev-password banner, register list (thumb, badge, slug, availability, View/Edit/two-step Delete), success banner with "see it live" link; ProductForm = 1 Essentials (name, lineage, short, availability, badge, auto-slug with live /shop/ preview), 2 Imagery (main image upload/URL + preview, alt, up to 6 gallery views), 3 Story (optional, house defaults), 4 Craft details (up to 4 rows, icon picker), 5 Colourways (name+hex rows); save blocked inline with error when name/image missing
+- Storefront rewired to the catalog: page.tsx home (async) passes products to Drop + CrownRack (both now prop-driven, rack guards empty catalog), /shop passes to ShopContent, /shop/[slug] fetches catalog (generateStaticParams from catalog, new slugs served on demand), ProductDetailClient deleted (plain serialisable product now crosses the boundary)
+- next.config.ts: images.remotePatterns https ** for admin-pasted CDN URLs; supabase/schema.sql (table + RLS read policy + storage bucket + 6-crown seed), supabase/README.md (setup + switching rules), .env.example
+- Verified: prod build clean (/admin dynamic, APIs registered); curl e2e — wrong password 401, login 200 + cookie, unauth POST 401, create (defaults applied) visible on /shop + detail 200 + home rack, duplicate slug 400, PATCH rename revalidated, DELETE revalidated, upload round-trip 200 image/jpeg; Playwright UI e2e — login screen, inline missing-image error, create via form -> listed (7) -> live on /shop -> confirmed delete -> 6; screenshots desktop+mobile reviewed
+
+Stage Summary:
+- The house can now run its own register: /admin ("The Atelier Desk") is password-protected and does full CRUD on the catalog with image uploads; Supabase is the default backend the moment its keys are set (schema.sql ready), JSON only a dev-time fallback — no prices anywhere, enquiry buttons intact

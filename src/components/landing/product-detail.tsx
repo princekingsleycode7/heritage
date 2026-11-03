@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { waCommission, waProductInquiry } from "@/lib/contact";
 import type { Product } from "@/lib/products";
+import { resolveProductIcon } from "@/lib/product-icons";
 import { Eyebrow, Reveal, Sparkle } from "./ui";
 import { ProductCard } from "./product-card";
 
@@ -421,24 +422,29 @@ export function ProductDetail({
               </>
             }
           />
-          <div className="mt-14 grid gap-px border border-cosmic-line bg-cosmic-line sm:grid-cols-2 lg:grid-cols-4">
-            {product.details.map((d, i) => (
-              <Reveal key={d.label} delay={i * 0.08} className="bg-cosmic">
-                <div className="group h-full px-7 py-10 transition-colors duration-500 hover:bg-gold/[0.04]">
-                  <d.icon
-                    className="size-5 text-gold transition-transform duration-500 group-hover:-translate-y-1"
-                    strokeWidth={1.25}
-                  />
-                  <h3 className="mt-6 text-[12px] font-bold uppercase tracking-[0.25em] text-cream">
-                    {d.label}
-                  </h3>
-                  <p className="mt-3 text-[13px] leading-relaxed text-cream/65">
-                    {d.note}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          {product.details.length > 0 && (
+            <div className="mt-14 grid gap-px border border-cosmic-line bg-cosmic-line sm:grid-cols-2 lg:grid-cols-4">
+              {product.details.map((d, i) => {
+                const DetailIcon = resolveProductIcon(d.icon);
+                return (
+                  <Reveal key={d.label} delay={i * 0.08} className="bg-cosmic">
+                    <div className="group h-full px-7 py-10 transition-colors duration-500 hover:bg-gold/[0.04]">
+                      <DetailIcon
+                        className="size-5 text-gold transition-transform duration-500 group-hover:-translate-y-1"
+                        strokeWidth={1.25}
+                      />
+                      <h3 className="mt-6 text-[12px] font-bold uppercase tracking-[0.25em] text-cream">
+                        {d.label}
+                      </h3>
+                      <p className="mt-3 text-[13px] leading-relaxed text-cream/65">
+                        {d.note}
+                      </p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          )}
           <Reveal delay={0.2}>
             <p className="mt-8 flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
               <Sparkle className="size-3 text-gold" />
