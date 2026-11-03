@@ -15,6 +15,8 @@ export type RoyalPicture = {
   alt: string;
   /** the insight under/over the picture — "a subtitle to what is going on" */
   caption: string;
+  /** optional object-position, e.g. "50% 30%" — keeps the face in wide crops */
+  pos?: string;
 };
 
 export type RoyalStory = {
@@ -54,6 +56,8 @@ export type RoyalStory = {
   video?: { src: string; caption: string };
   /** the piece itself, for the spec card */
   piece: { name: string; description: string };
+  /** panel ambience tint — the colours of the crown itself (pure css colours) */
+  ambience?: { primary: string; secondary: string };
 };
 
 export const ROYALS: RoyalStory[] = [
@@ -140,10 +144,100 @@ export const ROYALS: RoyalStory[] = [
       src: "/royals/jaja/jaja-story.mp4",
       caption: "Film — the coronation, as it happened.",
     },
+    ambience: { primary: "rgba(94,52,150,0.16)", secondary: "rgba(212,177,106,0.09)" },
     piece: {
       name: "The Opobo Imperial Crown",
       description:
         "Signature purple velvet imperial crown, full gold filigree, royal crystals and the Cross Orb of Sovereignty — custom designed and handcrafted for the coronation of King Jaja, Jeki VI. Built to be seen from the back of the crowd, yet detailed for the throne.",
+    },
+  },
+  {
+    slug: "king-ogube-of-kirike",
+    number: "02",
+    eyebrow: "Royal History",
+    badge: "The Royal Homecoming",
+    title: "The Homecoming — King Ogube of Kirike Kingdom",
+    name: "His Royal Majesty, King Air Commodore T.E.O. Ogube (Rtd), JP, DSS",
+    kingdom: "Kirike (Okrika) Kingdom — Rivers State, Nigeria",
+    year: "2026",
+    headline: "We made the crowns for the Amanyanabo of Kirike Kingdom.",
+    headlineAccent: "Amanyanabo of Kirike Kingdom",
+    standfirst:
+      "The house was raised in Okrika. In 2026, it crowned the supreme monarch of Okrika — the crown came home.",
+    lead:
+      "Kirike — Okrika — is where this house began. In 2026, the Amanyanabo and Supreme Monarch of Kirike Kingdom, His Royal Majesty King Air Commodore T.E.O. Ogube (Rtd), JP, DSS, was enthroned in crowns crafted by the hands of his own homeland.",
+    seoCaption:
+      "The Enthronement of His Royal Majesty, King Air Commodore T.E.O. Ogube (Rtd), JP, DSS — the Amanyanabo and Supreme Monarch of Kirike Kingdom, Okrika, Rivers State, Nigeria. Imperial Crowns by Imperial Treasures.",
+    chapters: [
+      {
+        heading: "The Commission",
+        paragraphs: [
+          "Every crown the house has ever made began on the waters of Okrika — Kirike, the ancient island kingdom of Rivers State. Thirty-seven years of crafting crowns, and in 2026 the honour came home.",
+          "His Royal Majesty, King Air Commodore T.E.O. Ogube (Rtd), JP, DSS — the Amanyanabo and Supreme Monarch of Kirike Kingdom — entrusted Imperial Treasures with the symbols of his reign.",
+          "A monarch of many occasions demanded more than one crown. The house answered with a wardrobe of imperials: the Kirike Imperial Crown in emerald green and gold, an imperial crown in purple and gold for the royal reception, and a crown in white and gold for the thanksgiving — each one custom, each one handcrafted.",
+        ],
+      },
+      {
+        heading: "The Moment",
+        paragraphs: [
+          "Under the great royal umbrella, honour guard at his side, the Amanyanabo made his entrance — the emerald crown bright above him, carved staff in hand, the ivory horn raised to salute his people.",
+          "At the royal reception he appeared in purple and gold, his Queen beside him. At the thanksgiving he stood in white and gold, among the clergy and the elders of the kingdom.",
+          "And in the traditional regalia of the people — coral beads, the beaded crown, the leopard of courage at his shoulder — he was exactly what he has always been: the Amanyanabo and Supreme Monarch of Kirike Kingdom. From the umbrella to the throne, every crown said the same thing — the homeland crowns its own.",
+        ],
+      },
+    ],
+    credits: [
+      {
+        label: "Crowns",
+        value:
+          "The Kirike Imperial Crown (Emerald & Gold), the Reception Imperial Crown (Purple & Gold) and the Thanksgiving Crown (White & Gold) — Custom Designed & Handcrafted by Imperial Treasures",
+      },
+    ],
+    hero: {
+      src: "/royals/ogube/ogube-2.jpg",
+      alt: "His Royal Majesty, King Air Commodore T.E.O. Ogube (Rtd), JP, DSS, the Amanyanabo and Supreme Monarch of Kirike Kingdom, seated in the purple and gold imperial crown by Imperial Treasures, his Queen beside him",
+      caption:
+        "Enthroned in the purple & gold imperial crown, his Queen beside him — the royal season of 2026.",
+    },
+    showcase: [
+      {
+        src: "/royals/ogube/ogube-1.jpg",
+        alt: "The Amanyanabo of Kirike Kingdom wearing the emerald-green and gold Kirike Imperial Crown by Imperial Treasures, with coral and jade royal beads",
+        caption:
+          "The Kirike Imperial Crown — emerald velvet, full gold filigree, royal crystals.",
+      },
+      {
+        src: "/royals/ogube/ogube-4.jpg",
+        alt: "The Amanyanabo of Kirike Kingdom processing under the great royal umbrella in the emerald and gold Kirike Imperial Crown, ivory horn in hand and honour guard behind",
+        caption:
+          "The entrance — under the royal umbrella, honour guard at his side.",
+      },
+    ],
+    gallery: [
+      {
+        src: "/royals/ogube/ogube-5.jpg",
+        alt: "The Amanyanabo of Kirike Kingdom in the traditional regalia of the people — beaded crown, coral beads and the leopard of courage at his shoulder",
+        caption:
+          "The regalia of the people — beaded crown, coral, the leopard of courage.",
+        pos: "50% 35%",
+      },
+      {
+        src: "/royals/ogube/ogube-3.jpg",
+        alt: "The Amanyanabo of Kirike Kingdom in the white and gold Thanksgiving Crown by Imperial Treasures, among the elders of the kingdom",
+        caption: "The thanksgiving — white and gold among the elders.",
+      },
+      {
+        src: "/royals/ogube/ogube-4.jpg",
+        alt: "The Amanyanabo of Kirike Kingdom processing under the great royal umbrella, honour guard behind him",
+        caption: "Procession — the royal umbrella and the honour guard.",
+        pos: "50% 30%",
+      },
+    ],
+    ambience: { primary: "rgba(18,110,74,0.17)", secondary: "rgba(212,177,106,0.09)" },
+    piece: {
+      name: "The Kirike Imperial Crown",
+      description:
+        "Signature emerald-green velvet imperial crown — full gold filigree, royal emerald crystals, pearl drops and gemstone accents — custom designed and handcrafted for His Royal Majesty the Amanyanabo and Supreme Monarch of Kirike Kingdom, with companion imperials in purple & gold and white & gold. Built to carry the weight of a supreme throne, and to carry it home.",
     },
   },
 ];

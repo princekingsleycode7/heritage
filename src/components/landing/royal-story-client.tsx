@@ -24,6 +24,7 @@ function CaptionChip({ children }: { children: React.ReactNode }) {
 }
 
 export function RoyalStoryView({ story }: { story: RoyalStory }) {
+  const heroTint = story.ambience?.primary ?? "rgba(94,52,150,0.18)";
   return (
     <main className="flex-1 pb-24">
       {/* ── full-bleed hero: the throne, the seal, the orb ── */}
@@ -34,10 +35,15 @@ export function RoyalStoryView({ story }: { story: RoyalStory }) {
           fill
           priority
           sizes="100vw"
+          style={story.hero.pos ? { objectPosition: story.hero.pos } : undefined}
           className="object-cover"
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-black/45" />
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_50%_at_50%_100%,rgba(94,52,150,0.18),transparent_70%)]" />
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{ background: `radial-gradient(70% 50% at 50% 100%, ${heroTint}, transparent 70%)` }}
+        />
 
         {/* back to the showcase */}
         <Link
@@ -177,6 +183,7 @@ export function RoyalStoryView({ story }: { story: RoyalStory }) {
                     alt={pic.alt}
                     fill
                     sizes="(min-width: 640px) 50vw, 100vw"
+                    style={pic.pos ? { objectPosition: pic.pos } : undefined}
                     className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                   />
                   <CaptionChip>{pic.caption}</CaptionChip>
@@ -192,6 +199,9 @@ export function RoyalStoryView({ story }: { story: RoyalStory }) {
                   alt={story.gallery[2].alt}
                   fill
                   sizes="100vw"
+                  style={
+                    story.gallery[2].pos ? { objectPosition: story.gallery[2].pos } : undefined
+                  }
                   className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
                 />
                 <CaptionChip>{story.gallery[2].caption}</CaptionChip>

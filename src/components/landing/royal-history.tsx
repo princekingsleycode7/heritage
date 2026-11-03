@@ -17,13 +17,23 @@ import { Reveal, Sparkle } from "./ui";
 function ShowcasePanel({ story }: { story: (typeof ROYALS)[number] }) {
   const [lead, secondary] = story.showcase;
   const ghost = story.kingdom.split(" ")[0]; // "Opobo"
+  const ambience = story.ambience ?? {
+    primary: "rgba(94,52,150,0.16)",
+    secondary: "rgba(212,177,106,0.09)",
+  };
 
   return (
     <article className="relative flex min-h-svh items-center overflow-hidden bg-black py-20 sm:py-24">
-      {/* purple-and-gold ambience — the colours of the crown itself */}
+      {/* ambience tint — the colours of the crown itself */}
       <div aria-hidden className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(75%_60%_at_18%_78%,rgba(94,52,150,0.16),transparent_64%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(55%_45%_at_86%_16%,rgba(212,177,106,0.09),transparent_60%)]" />
+        <div
+          className="absolute inset-0"
+          style={{ background: `radial-gradient(75% 60% at 18% 78%, ${ambience.primary}, transparent 64%)` }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{ background: `radial-gradient(55% 45% at 86% 16%, ${ambience.secondary}, transparent 60%)` }}
+        />
       </div>
 
       {/* ghost kingdom name behind everything */}
@@ -54,6 +64,7 @@ function ShowcasePanel({ story }: { story: (typeof ROYALS)[number] }) {
                   fill
                   sizes="(min-width: 1024px) 34vw, 92vw"
                   priority={false}
+                  style={lead.pos ? { objectPosition: lead.pos } : undefined}
                   className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                 />
                 <span
@@ -80,6 +91,7 @@ function ShowcasePanel({ story }: { story: (typeof ROYALS)[number] }) {
                   alt={secondary.alt}
                   fill
                   sizes="(min-width: 1024px) 24vw, (min-width: 640px) 380px, 92vw"
+                  style={secondary.pos ? { objectPosition: secondary.pos } : undefined}
                   className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                 />
                 <span
