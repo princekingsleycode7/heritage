@@ -1,7 +1,7 @@
 /**
  * STUDS AND CUFFS BY IMPERIAL TREASURES — the house's accessories subsidiary.
  * A sub product category: browsable in /shop (#studs-and-cuffs), teased
- * briefly on the home page. Shares the same bag as the crowns.
+ * briefly on the home page. Enquiries go through WhatsApp like the crowns.
  */
 
 export type Accessory = {
@@ -9,7 +9,6 @@ export type Accessory = {
   name: string;
   /** Short material/mood descriptor — shown under the name, like lineage. */
   line: string;
-  price: number;
   img: string;
   badge?: string;
   alt: string;
@@ -37,7 +36,6 @@ export const ACCESSORIES: Accessory[] = [
     id: "sc-sovereign-cufflinks",
     name: "The Sovereign Cufflinks",
     line: "Gold-tone, crown emblem — hand-polished",
-    price: 120,
     img: "/products/accessories/sc-cufflinks.png",
     badge: "Signature",
     alt: "Pair of round gold-tone cufflinks with an embossed crown emblem on black velvet",
@@ -48,7 +46,6 @@ export const ACCESSORIES: Accessory[] = [
     id: "sc-delta-studs",
     name: "Delta Cowrie Studs",
     line: "Gold studs, cowrie shell accent — for her",
-    price: 95,
     img: "/products/accessories/sc-studs.png",
     badge: "New",
     alt: "Pair of small gold stud earrings with a cowrie shell accent on black velvet",
@@ -59,7 +56,6 @@ export const ACCESSORIES: Accessory[] = [
     id: "sc-executive-tie-bar",
     name: "The Executive Tie Bar",
     line: "Gold-tone, engraved crown motif",
-    price: 85,
     img: "/products/accessories/sc-tiebar.png",
     alt: "Slim gold-tone tie bar with an engraved crown motif clasped on a black silk tie",
     short:
@@ -69,7 +65,6 @@ export const ACCESSORIES: Accessory[] = [
     id: "sc-royal-set",
     name: "The Royal Presentation Set",
     line: "Cufflinks + studs in a black-and-gold box",
-    price: 240,
     img: "/products/accessories/sc-giftset.png",
     badge: "Gift ready",
     alt: "Open black lacquer presentation box with gold velvet lining holding gold cufflinks and stud earrings",

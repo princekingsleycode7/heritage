@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AlertCircle, ArrowRight, Check, Instagram, Twitter, Youtube } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, Instagram, MessageCircle, Twitter, Youtube } from "lucide-react";
 import { motion } from "framer-motion";
+import { waGeneral } from "@/lib/contact";
 import { Reveal, Sparkle } from "./ui";
 
 /* ── Newsletter — Celestial Gold section ─────────────── */
@@ -198,6 +199,15 @@ export function Footer() {
                 className="transition-colors hover:text-gold"
               >
                 <Youtube className="size-[18px]" strokeWidth={1.5} />
+              </a>
+              <a
+                href={waGeneral}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp — order directly from the house"
+                className="transition-colors hover:text-gold"
+              >
+                <MessageCircle className="size-[18px]" strokeWidth={1.5} />
               </a>
             </div>
           </div>

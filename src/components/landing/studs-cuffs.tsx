@@ -2,10 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gift, Plane, Users } from "lucide-react";
+import { ArrowRight, Gift, MessageCircle, Plane, Users } from "lucide-react";
 import { ACCESSORIES, SUBSIDIARY, type Accessory } from "@/lib/accessories";
-import { useBag } from "@/lib/bag-store";
-import { useToast } from "@/hooks/use-toast";
+import { waProductInquiry } from "@/lib/contact";
 import { Reveal, Sparkle } from "./ui";
 
 /* ══════════════════════════════════════════════════════════════════
@@ -22,32 +21,6 @@ function BrandLabel() {
       <Sparkle className="size-3" />
     </p>
   );
-}
-
-/* ── shared: quick-add used by the shop cards ── */
-function useQuickAdd() {
-  const addToBag = useBag((s) => s.addToBag);
-  const { toast } = useToast();
-  return (a: Accessory) => {
-    const added = addToBag({
-      id: a.id,
-      name: a.name,
-      lineage: a.line,
-      price: a.price,
-      img: a.img,
-    });
-    toast(
-      added
-        ? {
-            title: "Added to your bag",
-            description: `${a.name} — $${a.price}. The finishing touch, secured.`,
-          }
-        : {
-            title: "Already in your bag",
-            description: `${a.name} is reserved — checkout when you're ready.`,
-          }
-    );
-  };
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -124,8 +97,8 @@ export function StudsCuffsTeaser() {
                   <p className="font-serif text-[13px] leading-snug text-cream sm:text-sm">
                     {a.name}
                   </p>
-                  <p className="mt-0.5 font-serif text-[12px] text-gold sm:text-[13px]">
-                    ${a.price}
+                  <p className="mt-0.5 text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                    {a.line}
                   </p>
                 </figcaption>
               </figure>
@@ -138,7 +111,8 @@ export function StudsCuffsTeaser() {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   Shop category — full section in /shop with quick add-to-bag.
+   Shop category — full section in /shop. Every piece is enquired about
+   personally over WhatsApp.
    ══════════════════════════════════════════════════════════════════ */
 
 const CATEGORY_NOTES = [
@@ -148,8 +122,6 @@ const CATEGORY_NOTES = [
 ];
 
 export function StudsCuffsShop() {
-  const quickAdd = useQuickAdd();
-
   return (
     <section
       id="studs-and-cuffs"
@@ -219,14 +191,19 @@ export function StudsCuffsShop() {
                     {a.short}
                   </p>
                   <div className="mt-5 flex items-center justify-between border-t border-cosmic-line pt-4">
-                    <p className="font-serif text-lg text-gold">${a.price}</p>
-                    <button
-                      onClick={() => quickAdd(a)}
-                      aria-label={`Add ${a.name} to bag — $${a.price}`}
-                      className="border border-gold/40 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-gold transition-colors hover:bg-gold hover:text-ink"
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+                      Enquire to own
+                    </p>
+                    <a
+                      href={waProductInquiry(a.name, a.line)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Enquire about ${a.name} on WhatsApp`}
+                      className="flex items-center gap-2 border border-gold/40 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-gold transition-colors hover:bg-gold hover:text-ink"
                     >
-                      Add
-                    </button>
+                      <MessageCircle className="size-3.5" strokeWidth={2.2} />
+                      Enquire
+                    </a>
                   </div>
                 </div>
               </article>

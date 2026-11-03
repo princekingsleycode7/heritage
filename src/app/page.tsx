@@ -2,10 +2,10 @@ import { Nav } from "@/components/landing/nav";
 import { Hero, GoldMarquee } from "@/components/landing/hero";
 import { Drop } from "@/components/landing/drop";
 import { ArchiveShelf } from "@/components/landing/archive-shelf";
+import { RoyalHistory } from "@/components/landing/royal-history";
 import { Heritage, Voices } from "@/components/landing/heritage";
 import { Lookbook } from "@/components/landing/lookbook";
 import { CrownRack } from "@/components/landing/rack";
-import { RoyalHistory } from "@/components/landing/royal-history";
 import { StudsCuffsTeaser } from "@/components/landing/studs-cuffs";
 import { Join, Footer } from "@/components/landing/footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
@@ -21,10 +21,10 @@ export default function Home() {
           <GoldMarquee />
           <Drop />
           <ArchiveShelf />
+          <RoyalHistory />
           <Heritage />
           <Lookbook />
           <CrownRack />
-          <RoyalHistory />
           <StudsCuffsTeaser />
           <Voices />
           <Join />

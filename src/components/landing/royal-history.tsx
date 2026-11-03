@@ -11,7 +11,8 @@ import { Reveal, Sparkle } from "./ui";
    The people we crown are not clients; they are the living showcase
    of the house. One full-view panel per legend: the pictures tell the
    story, a subtitle gives the insight, and "read the story" opens the
-   page devoted to that figure alone. Sits below the Crown Rack.
+   page devoted to that figure alone. Sits before Heritage, high in the
+   page flow — the proof of the house, early.
    ══════════════════════════════════════════════════════════════════ */
 
 function ShowcasePanel({ story }: { story: (typeof ROYALS)[number] }) {

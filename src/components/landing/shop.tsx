@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Package, Plane, ShieldCheck } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
-import { useBag } from "@/lib/bag-store";
+import { ArrowLeft, ArrowRight, MessageCircle, Package, Plane, ShieldCheck } from "lucide-react";
+import { waProductInquiry } from "@/lib/contact";
 import { PRODUCTS } from "@/lib/products";
 import { StudsCuffsShop } from "./studs-cuffs";
 import { GoldMarquee } from "./hero";
@@ -12,9 +11,9 @@ import { ProductCard } from "./product-card";
 
 const SERVICE = [
   {
-    icon: ShieldCheck,
-    title: "Certified one-of-one",
-    body: "Every crown is registered, numbered, and never repeated. When it's gone, it's history.",
+    icon: MessageCircle,
+    title: "Order by WhatsApp",
+    body: "No checkout, no card details. Message the house directly about any piece — we reply personally.",
   },
   {
     icon: Plane,
@@ -29,30 +28,6 @@ const SERVICE = [
 ];
 
 export function ShopContent() {
-  const { toast } = useToast();
-  const addToBag = useBag((s) => s.addToBag);
-
-  const quickAdd = (p: (typeof PRODUCTS)[number]) => {
-    const added = addToBag({
-      id: p.id,
-      name: p.name,
-      lineage: p.lineage,
-      price: p.price,
-      img: p.img,
-    });
-    toast(
-      added
-        ? {
-            title: "Added to your bag",
-            description: `${p.name} — $${p.price}. The crown fits.`,
-          }
-        : {
-            title: "Already in your bag",
-            description: `${p.name} is reserved — checkout when you're ready.`,
-          }
-    );
-  };
-
   return (
     <>
       {/* ── Header ── */}
@@ -84,7 +59,7 @@ export function ShopContent() {
                 <Sparkle className="size-3 text-gold" /> {String(PRODUCTS.length).padStart(2, "0")} pieces
               </span>
               <span className="flex items-center gap-2">
-                <Sparkle className="size-3 text-gold" /> Men only
+                <Sparkle className="size-3 text-gold" /> Made to order
               </span>
               <span className="flex items-center gap-2">
                 <Sparkle className="size-3 text-gold" /> Ships worldwide
@@ -146,6 +121,10 @@ export function ShopContent() {
             <h2 className="mt-5 font-serif text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[1] text-cream">
               Numbered, <span className="italic text-gold">by hand</span>
             </h2>
+            <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-cream/65">
+              Prices are discussed personally, piece by piece. Find the crown
+              you need, then message the house on WhatsApp.
+            </p>
           </Reveal>
 
           <div className="mt-12 border-t border-cosmic-line">
@@ -158,7 +137,7 @@ export function ShopContent() {
                   <Link
                     href={`/shop/${p.slug}`}
                     className="min-w-0"
-                    aria-label={`View ${p.name} — details and reservation`}
+                    aria-label={`View ${p.name} — details and enquiry`}
                   >
                     <h3 className="font-serif text-lg text-cream transition-colors group-hover:text-gold sm:text-xl">
                       {p.name}
@@ -167,7 +146,9 @@ export function ShopContent() {
                   <p className="col-span-3 pl-8 text-[11px] uppercase tracking-[0.18em] text-muted-foreground sm:col-span-1 sm:pl-0">
                     {p.lineage}
                   </p>
-                  <p className="font-serif text-lg text-gold">${p.price}</p>
+                  <p className="whitespace-nowrap font-serif text-sm italic text-gold/90">
+                    {p.availability}
+                  </p>
                   <div className="flex items-center gap-3">
                     <Link
                       href={`/shop/${p.slug}`}
@@ -175,13 +156,16 @@ export function ShopContent() {
                     >
                       View
                     </Link>
-                    <button
-                      onClick={() => quickAdd(p)}
-                      aria-label={`Add ${p.name} to bag — $${p.price}`}
-                      className="border border-gold/40 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-gold transition-colors hover:bg-gold hover:text-ink"
+                    <a
+                      href={waProductInquiry(p.name, p.lineage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Enquire about ${p.name} on WhatsApp`}
+                      className="flex items-center gap-2 border border-gold/40 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-gold transition-colors hover:bg-gold hover:text-ink"
                     >
-                      Add
-                    </button>
+                      <MessageCircle className="size-3.5" strokeWidth={2.2} />
+                      Enquire
+                    </a>
                   </div>
                 </div>
               </Reveal>

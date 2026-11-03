@@ -1,13 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowUpRight, Plus } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
-import { useBag } from "@/lib/bag-store";
+import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
+import { waProductInquiry } from "@/lib/contact";
 import { PRODUCTS } from "@/lib/products";
 import { Sparkle } from "./ui";
 
@@ -85,9 +84,6 @@ function RackItem({
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-ink md:text-[11px] md:tracking-[0.3em]">
             {piece.name}
           </span>
-          <span className="text-[10px] font-semibold text-ink/70 md:text-[11px]">
-            ${piece.price}
-          </span>
         </div>
       </div>
     </div>
@@ -102,31 +98,6 @@ export function CrownRack() {
 
   const [active, setActive] = useState(0);
   const activeRef = useRef(0);
-
-  const { toast } = useToast();
-  const addToBag = useBag((s) => s.addToBag);
-
-  const handleAdd = useCallback(() => {
-    const piece = PIECES[activeRef.current];
-    const added = addToBag({
-      id: piece.id,
-      name: piece.name,
-      lineage: piece.lineage,
-      price: piece.price,
-      img: piece.img,
-    });
-    toast(
-      added
-        ? {
-            title: "Added to your bag",
-            description: `${piece.name} — $${piece.price}. The crown fits.`,
-          }
-        : {
-            title: "Already in your bag",
-            description: `${piece.name} is reserved — checkout when you're ready.`,
-          }
-    );
-  }, [addToBag, toast]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -291,18 +262,20 @@ export function CrownRack() {
       {/* ── control bar ── */}
       <div className="absolute inset-x-0 bottom-0 z-30 border-t border-cosmic-line bg-cosmic/85 backdrop-blur-md">
         <div className="mx-auto grid max-w-[1500px] grid-cols-[1fr_auto_1fr] items-stretch gap-2 px-3 py-3 sm:gap-4 sm:px-8">
-          <button
-            onClick={handleAdd}
-            aria-label={`Add ${PIECES[active].name} to bag — $${PIECES[active].price}`}
+          <a
+            href={waProductInquiry(PIECES[active].name, PIECES[active].lineage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Enquire about ${PIECES[active].name} on WhatsApp`}
             className="group flex items-center justify-center gap-2.5 bg-gold px-4 py-3.5 text-[10px] font-bold uppercase tracking-[0.25em] text-ink transition-colors hover:bg-gold-bright sm:w-fit sm:justify-self-start sm:px-6 sm:text-[11px] sm:tracking-[0.3em]"
           >
-            <Plus
-              className="size-4 transition-transform duration-300 group-hover:rotate-90"
+            <MessageCircle
+              className="size-4 transition-transform duration-300 group-hover:scale-110"
               strokeWidth={2.5}
             />
-            <span className="hidden sm:inline">Add to bag</span>
-            <span className="sm:hidden">Add</span>
-          </button>
+            <span className="hidden sm:inline">Enquire on WhatsApp</span>
+            <span className="sm:hidden">Enquire</span>
+          </a>
 
           {/* rolling counter */}
           <div

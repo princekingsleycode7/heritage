@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
@@ -8,16 +8,14 @@ import {
   ArrowLeft,
   ArrowRight,
   Briefcase,
-  Check,
   Crown,
   Globe2,
+  MessageCircle,
   Package,
   Plane,
-  ShoppingBag,
   Waves,
 } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
-import { useBag } from "@/lib/bag-store";
+import { waCommission, waProductInquiry } from "@/lib/contact";
 import type { Product } from "@/lib/products";
 import { Eyebrow, Reveal, Sparkle } from "./ui";
 import { ProductCard } from "./product-card";
@@ -68,39 +66,8 @@ export function ProductDetail({
   number: number;
   related: Product[];
 }) {
-  const { toast } = useToast();
-  const addToBag = useBag((s) => s.addToBag);
   const [active, setActive] = useState(0);
-  const [justAdded, setJustAdded] = useState(false);
   const no = String(number).padStart(2, "0");
-
-  useEffect(() => {
-    if (!justAdded) return;
-    const t = setTimeout(() => setJustAdded(false), 2400);
-    return () => clearTimeout(t);
-  }, [justAdded]);
-
-  const handleAdd = () => {
-    const added = addToBag({
-      id: product.id,
-      name: product.name,
-      lineage: product.lineage,
-      price: product.price,
-      img: product.img,
-    });
-    if (added) {
-      setJustAdded(true);
-      toast({
-        title: "Added to your bag",
-        description: `${product.name} — $${product.price}. The crown fits.`,
-      });
-    } else {
-      toast({
-        title: "Already in your bag",
-        description: `${product.name} is reserved — checkout when you're ready.`,
-      });
-    }
-  };
 
   const gallery = product.gallery;
 
@@ -205,14 +172,20 @@ export function ProductDetail({
                 </p>
               </Reveal>
 
-              {/* price + availability */}
+              {/* availability — pricing is personal, over WhatsApp */}
               <Reveal delay={0.16}>
                 <div className="mt-8 flex flex-wrap items-center gap-4">
-                  <p className="font-serif text-4xl text-gold">${product.price}</p>
+                  <p className="font-serif text-2xl italic text-gold">
+                    Price on enquiry
+                  </p>
                   <span className="border border-gold/40 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-gold">
                     {product.availability}
                   </span>
                 </div>
+                <p className="mt-3 max-w-md text-[13px] leading-relaxed text-cream/60">
+                  Every piece is discussed personally — message the house and we
+                  will confirm price, timing and the details of your occasion.
+                </p>
               </Reveal>
 
               {/* colours */}
@@ -243,53 +216,28 @@ export function ProductDetail({
                 </Reveal>
               )}
 
-              {/* CTA */}
+              {/* CTA — personal enquiry, no online checkout */}
               <Reveal delay={0.24}>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                  <motion.button
-                    onClick={handleAdd}
+                  <motion.a
+                    href={waProductInquiry(product.name, product.lineage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     whileTap={{ scale: 0.98 }}
-                    className={`relative flex h-14 flex-1 items-center justify-center gap-3 overflow-hidden text-[12px] font-bold uppercase tracking-[0.3em] transition-colors duration-500 ${
-                      justAdded
-                        ? "bg-gold-bright text-ink"
-                        : "bg-gold text-ink hover:bg-gold-bright"
-                    }`}
+                    className="flex h-14 flex-1 items-center justify-center gap-3 bg-gold text-[12px] font-bold uppercase tracking-[0.3em] text-ink transition-colors duration-500 hover:bg-gold-bright"
                   >
-                    <AnimatePresence mode="wait" initial={false}>
-                      {justAdded ? (
-                        <motion.span
-                          key="added"
-                          initial={{ y: 14, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          exit={{ y: -14, opacity: 0 }}
-                          transition={{ duration: 0.35, ease: EASE }}
-                          className="flex items-center gap-2.5"
-                        >
-                          <Check className="size-4" strokeWidth={3} />
-                          Reserved — in your bag
-                        </motion.span>
-                      ) : (
-                        <motion.span
-                          key="add"
-                          initial={{ y: 14, opacity: 0 }}
-                          animate={{ y: 0, opacity: 1 }}
-                          exit={{ y: -14, opacity: 0 }}
-                          transition={{ duration: 0.35, ease: EASE }}
-                          className="flex items-center gap-2.5"
-                        >
-                          <ShoppingBag className="size-4" strokeWidth={2} />
-                          Add to bag — ${product.price}
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                  </motion.button>
-                  <Link
-                    href="/checkout"
+                    <MessageCircle className="size-4" strokeWidth={2} />
+                    Enquire on WhatsApp
+                  </motion.a>
+                  <a
+                    href={waCommission}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group flex h-14 items-center justify-center gap-3 border border-gold/40 px-8 text-[12px] font-bold uppercase tracking-[0.3em] text-gold transition-colors hover:bg-gold/10"
                   >
-                    Checkout
+                    Commission a piece
                     <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-                  </Link>
+                  </a>
                 </div>
               </Reveal>
 
@@ -522,13 +470,15 @@ export function ProductDetail({
               {product.leadTime}
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <button
-                onClick={handleAdd}
+              <a
+                href={waProductInquiry(product.name, product.lineage)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-3 bg-ink px-8 py-4 text-[12px] font-bold uppercase tracking-[0.3em] text-gold transition-colors hover:bg-cosmic-soft"
               >
-                <ShoppingBag className="size-4" strokeWidth={2} />
-                Reserve this piece — ${product.price}
-              </button>
+                <MessageCircle className="size-4" strokeWidth={2} />
+                Enquire about this piece
+              </a>
               <Link
                 href="/shop"
                 className="group flex items-center gap-3 border-b border-ink/50 pb-1 text-[12px] font-bold uppercase tracking-[0.3em] text-ink transition-colors hover:border-ink"
@@ -558,31 +508,29 @@ export function ProductDetail({
         </div>
       </section>
 
-      {/* ════ Mobile buy bar ════ */}
+      {/* ════ Mobile enquiry bar ════ */}
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-cosmic-line bg-cosmic/92 backdrop-blur-md lg:hidden">
         <div className="flex items-center justify-between gap-4 px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div className="min-w-0">
             <p className="truncate font-serif text-[15px] text-cream">
               {product.name}
             </p>
-            <p className="font-serif text-sm text-gold">
-              ${product.price}
-              <span className="ml-2 font-sans text-[9px] uppercase tracking-[0.25em] text-muted-foreground">
+            <p className="truncate whitespace-nowrap font-serif text-sm italic text-gold">
+              Price on enquiry
+              <span className="ml-2 font-sans text-[9px] uppercase not-italic tracking-[0.25em] text-muted-foreground">
                 {product.availability}
               </span>
             </p>
           </div>
-          <button
-            onClick={handleAdd}
+          <a
+            href={waProductInquiry(product.name, product.lineage)}
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex h-11 shrink-0 items-center gap-2.5 bg-gold px-5 text-[11px] font-bold uppercase tracking-[0.25em] text-ink transition-colors hover:bg-gold-bright"
           >
-            {justAdded ? (
-              <Check className="size-4" strokeWidth={3} />
-            ) : (
-              <ShoppingBag className="size-4" strokeWidth={2} />
-            )}
-            {justAdded ? "Added" : "Add to bag"}
-          </button>
+            <MessageCircle className="size-4" strokeWidth={2} />
+            Enquire
+          </a>
         </div>
       </div>
     </>

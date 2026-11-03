@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Crown, Landmark } from "lucide-react";
 import { ROYALS, type RoyalStory } from "@/lib/royals";
+import { waCommission } from "@/lib/contact";
 import { Reveal, Sparkle } from "./ui";
 
 /* ══════════════════════════════════════════════════════════════════
@@ -225,13 +226,15 @@ export function RoyalStoryView({ story }: { story: RoyalStory }) {
             <p className="mt-6 max-w-xl text-[15px] leading-[1.9] text-cream/72">
               {story.piece.description}
             </p>
-            <Link
-              href="/shop"
+            <a
+              href={waCommission}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group mt-9 inline-flex items-center gap-3 bg-gold px-6 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.3em] text-ink transition-colors hover:bg-gold-bright"
             >
               Commission your crown
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
+            </a>
           </Reveal>
 
           <Reveal delay={0.14}>

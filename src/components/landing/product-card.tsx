@@ -2,15 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
-import { useToast } from "@/hooks/use-toast";
-import { useBag } from "@/lib/bag-store";
+import { waProductInquiry } from "@/lib/contact";
 import type { Product } from "@/lib/products";
 import { Reveal } from "./ui";
 
 /**
  * Shared product card — used by the Drop grid (home) and the Shop page.
+ * No checkout: the call to action is a personal WhatsApp enquiry.
  */
 export function ProductCard({
   product,
@@ -23,30 +23,6 @@ export function ProductCard({
   aspect?: string;
   sizes?: string;
 }) {
-  const { toast } = useToast();
-  const addToBag = useBag((s) => s.addToBag);
-
-  const handleAdd = () => {
-    const added = addToBag({
-      id: product.id,
-      name: product.name,
-      lineage: product.lineage,
-      price: product.price,
-      img: product.img,
-    });
-    if (added) {
-      toast({
-        title: "Added to your bag",
-        description: `${product.name} — $${product.price}. The crown fits.`,
-      });
-    } else {
-      toast({
-        title: "Already in your bag",
-        description: `${product.name} is reserved — checkout when you're ready.`,
-      });
-    }
-  };
-
   return (
     <Reveal delay={index * 0.08}>
       <motion.article
@@ -60,7 +36,7 @@ export function ProductCard({
         >
           <Link
             href={`/shop/${product.slug}`}
-            aria-label={`View ${product.name} — details and reservation`}
+            aria-label={`View ${product.name} — details and enquiry`}
             className="absolute inset-0 z-0"
           >
             <Image
@@ -77,16 +53,18 @@ export function ProductCard({
             </span>
           )}
 
-          {/* Quick add */}
+          {/* Quick enquiry */}
           <div className="absolute inset-x-0 bottom-0 z-10 translate-y-full p-3 transition-transform duration-400 ease-out group-hover:translate-y-0 max-md:translate-y-0">
-            <button
-              onClick={handleAdd}
-              aria-label={`Add ${product.name} to bag — $${product.price}`}
+            <a
+              href={waProductInquiry(product.name, product.lineage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Enquire about ${product.name} on WhatsApp`}
               className="flex w-full items-center justify-center gap-2 bg-cream/95 py-3.5 text-[12px] font-bold uppercase tracking-[0.25em] text-ink backdrop-blur transition-colors hover:bg-gold"
             >
-              <Plus className="size-4" strokeWidth={2.5} />
-              Add to bag — ${product.price}
-            </button>
+              <MessageCircle className="size-4" strokeWidth={2.5} />
+              Enquire on WhatsApp
+            </a>
           </div>
         </div>
 
@@ -103,7 +81,9 @@ export function ProductCard({
               {product.lineage}
             </p>
           </div>
-          <p className="font-serif text-lg text-gold">${product.price}</p>
+          <p className="whitespace-nowrap font-serif text-sm italic text-gold/90">
+            {product.availability}
+          </p>
         </Link>
       </motion.article>
     </Reveal>
