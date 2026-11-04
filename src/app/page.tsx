@@ -1,7 +1,6 @@
 import { Nav } from "@/components/landing/nav";
 import { Hero, GoldMarquee } from "@/components/landing/hero";
 import { Drop } from "@/components/landing/drop";
-import { ArchiveShelf } from "@/components/landing/archive-shelf";
 import { RoyalHistory } from "@/components/landing/royal-history";
 import { Heritage, Voices } from "@/components/landing/heritage";
 import { Lookbook } from "@/components/landing/lookbook";
@@ -23,7 +22,6 @@ export default async function Home() {
           <Hero />
           <GoldMarquee />
           <Drop products={products} />
-          <ArchiveShelf />
           <RoyalHistory />
           <Heritage />
           <Lookbook />

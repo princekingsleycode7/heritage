@@ -161,3 +161,16 @@ Work Log:
 
 Stage Summary:
 - The house can now run its own register: /admin ("The Atelier Desk") is password-protected and does full CRUD on the catalog with image uploads; Supabase is the default backend the moment its keys are set (schema.sql ready), JSON only a dev-time fallback — no prices anywhere, enquiry buttons intact
+
+---
+Task ID: 12
+Agent: Main agent (Z.ai)
+Task: "Remove the section with the treasures and books" — drop The Client Archive 3D book-shelf from the home page.
+
+Work Log:
+- Removed <ArchiveShelf /> + import from src/app/page.tsx (home flow is now Drop -> RoyalHistory)
+- Deleted src/components/landing/archive-shelf.tsx and src/lib/shelf-books.ts; removed public/shelf/ (the two cover sheets) and uninstalled the three/@types/three dependencies (used only by the shelf)
+- Verified: no leftover references, / renders 200 with no shelf traces in HTML, Playwright screenshot of the Drop -> Royal History boundary, prod build clean (17/17 pages)
+
+Stage Summary:
+- The Client Archive shelf is fully retired; the home page reads Hero -> GoldMarquee -> Drop -> Royal History -> Heritage -> Lookbook -> Crown Rack -> Studs & Cuffs -> Voices -> Join
