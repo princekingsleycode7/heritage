@@ -17,12 +17,15 @@ export function ProductCard({
   index,
   aspect = "aspect-square",
   sizes = "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
+  hrefPrefix = "/shop",
 }: {
   product: Product;
   index: number;
   aspect?: string;
   sizes?: string;
+  hrefPrefix?: string;
 }) {
+  const detailHref = `${hrefPrefix}/${product.slug}`;
   return (
     <Reveal delay={index * 0.08}>
       <motion.article
@@ -35,7 +38,7 @@ export function ProductCard({
           className={`relative ${aspect} overflow-hidden border border-cosmic-line bg-cosmic-soft`}
         >
           <Link
-            href={`/shop/${product.slug}`}
+            href={detailHref}
             aria-label={`View ${product.name} — details and enquiry`}
             className="absolute inset-0 z-0"
           >
@@ -70,7 +73,7 @@ export function ProductCard({
 
         {/* Meta */}
         <Link
-          href={`/shop/${product.slug}`}
+          href={detailHref}
           className="flex items-start justify-between gap-4 pt-4"
         >
           <div>

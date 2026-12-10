@@ -4,6 +4,7 @@ import { Footer } from "@/components/landing/footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { ShopContent } from "@/components/landing/shop";
 import { getProducts } from "@/lib/catalog";
+import { getAccessories } from "@/lib/accessories-catalog";
 
 export const metadata: Metadata = {
   title: "Shop the Collection — Imperial Treasures",
@@ -12,7 +13,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ShopPage() {
-  const products = await getProducts();
+  const [products, accessories] = await Promise.all([
+    getProducts(),
+    getAccessories(),
+  ]);
 
   return (
     <SmoothScroll>
@@ -20,7 +24,7 @@ export default async function ShopPage() {
         <div aria-hidden className="grain-overlay" />
         <Nav />
         <main className="flex-1">
-          <ShopContent products={products} />
+          <ShopContent products={products} accessories={accessories} />
         </main>
         <Footer />
       </div>

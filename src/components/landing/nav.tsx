@@ -16,6 +16,7 @@ import {
 
 const MENU_LINKS = [
   { label: "The Shop", href: "/shop", note: "Browse every crown" },
+  { label: "Studs & Cuffs", href: "/studs-and-cuffs", note: "Cufflinks, studs & chains" },
   { label: "The Drop", href: "#drop", note: "This season's crowns" },
   { label: "Royal History", href: "#royal-history", note: "The figures we have crowned" },
   { label: "Our Heritage", href: "#heritage", note: "Okrika hands, gold thread" },

@@ -7,16 +7,20 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
+  CloudUpload,
   Crown,
   Database,
   ExternalLink,
   HardDrive,
+  Loader2,
   LogOut,
   Pencil,
   Plus,
+  Sparkles,
   Trash2,
 } from "lucide-react";
 import type { Product } from "@/lib/products";
+import type { Accessory } from "@/lib/accessories";
 import type { CatalogSource } from "@/lib/catalog";
 import { ProductForm } from "./product-form";
 
@@ -28,11 +32,15 @@ type Status =
 
 export function AdminDashboard({
   initialProducts,
+  initialAccessories,
   source,
+  supabaseConfigured,
   usingDefaultPassword,
 }: {
   initialProducts: Product[];
+  initialAccessories: Accessory[];
   source: CatalogSource;
+  supabaseConfigured: boolean;
   usingDefaultPassword: boolean;
 }) {
   const router = useRouter();
@@ -40,6 +48,50 @@ export function AdminDashboard({
   const [editing, setEditing] = useState<Product | "new" | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const [confirmId, setConfirmId] = useState<string | null>(null);
+  const [syncing, setSyncing] = useState(false);
+
+  async function syncToSupabase() {
+    if (syncing) return;
+    setSyncing(true);
+    setStatus(null);
+    const res = await fetch("/api/admin/sync-supabase", {
+      method: "POST",
+    }).catch(() => null);
+    setSyncing(false);
+
+    if (!res) {
+      setStatus({
+        kind: "error",
+        text: "Network error while attempting to sync JSON to Supabase.",
+      });
+      return;
+    }
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setStatus({
+        kind: "error",
+        text: data.error || "Could not sync JSON to Supabase.",
+      });
+      return;
+    }
+
+    const parts = [
+      `Synced ${data.productsSynced ?? products.length} crowns`,
+      data.accessoriesSynced
+        ? `and ${data.accessoriesSynced} Studs & Cuffs pieces`
+        : "",
+      "from local JSON to Supabase.",
+      data.accessoriesSkippedReason ? `(${data.accessoriesSkippedReason})` : "",
+    ].filter(Boolean);
+
+    setStatus({
+      kind: "ok",
+      text: parts.join(" "),
+      href: "/shop",
+    });
+    router.refresh();
+  }
 
   async function logout() {
     await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
@@ -105,6 +157,28 @@ export function AdminDashboard({
             )}
             {source === "supabase" ? "Supabase" : "Local JSON — dev"}
           </span>
+          <button
+            type="button"
+            onClick={syncToSupabase}
+            disabled={syncing}
+            title={
+              supabaseConfigured
+                ? "Push data/products.json and data/accessories.json to Supabase"
+                : "Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env.local to sync"
+            }
+            className={`flex items-center gap-2 border px-4 py-2 text-[10px] font-bold uppercase tracking-[0.22em] transition-colors disabled:opacity-60 ${
+              supabaseConfigured
+                ? "border-gold/50 bg-gold/10 text-gold hover:bg-gold hover:text-ink"
+                : "border-cosmic-line text-cream/65 hover:border-gold/40 hover:text-gold"
+            }`}
+          >
+            {syncing ? (
+              <Loader2 className="size-3.5 animate-spin" />
+            ) : (
+              <CloudUpload className="size-3.5" />
+            )}
+            {syncing ? "Syncing…" : "Sync JSON to Supabase"}
+          </button>
           <Link
             href="/shop"
             target="_blank"
@@ -294,6 +368,78 @@ export function AdminDashboard({
             ))}
           </ul>
         )}
+      </div>
+
+      {/* ── Studs & Cuffs JSON catalog overview ── */}
+      <div className="mt-14">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.35em] text-gold">
+              <Sparkles className="size-3" />
+              Studs &amp; Cuffs by Imperial Treasures
+            </p>
+            <h2 className="mt-2 font-serif text-2xl text-cream">
+              {initialAccessories.length}{" "}
+              {initialAccessories.length === 1 ? "piece" : "pieces"} in Studs
+              &amp; Cuffs
+            </h2>
+          </div>
+          <Link
+            href="/studs-and-cuffs"
+            target="_blank"
+            className="flex items-center gap-2 border border-gold/40 px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.25em] text-gold transition-colors hover:bg-gold hover:text-ink"
+          >
+            View Studs &amp; Cuffs <ExternalLink className="size-3" />
+          </Link>
+        </div>
+
+        <div className="mt-6 border border-cosmic-line">
+          <ul>
+            {initialAccessories.map((a, i) => (
+              <li
+                key={a.id}
+                className="flex flex-wrap items-center gap-4 border-b border-cosmic-line px-4 py-4 transition-colors last:border-b-0 hover:bg-cosmic-soft/40 sm:gap-6 sm:px-6"
+              >
+                <span className="hidden font-serif text-sm italic text-gold/60 sm:block">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="relative size-14 shrink-0 overflow-hidden border border-cosmic-line bg-cosmic">
+                  {a.img && (
+                    <Image
+                      src={a.img}
+                      alt={a.alt || a.name}
+                      fill
+                      sizes="56px"
+                      className="object-cover"
+                      unoptimized
+                    />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-serif text-lg text-cream">
+                    {a.name}
+                    {a.badge && (
+                      <span className="ml-3 align-middle text-[9px] font-sans font-bold uppercase tracking-[0.25em] text-gold">
+                        {a.badge}
+                      </span>
+                    )}
+                  </p>
+                  <p className="mt-0.5 truncate text-[11px] uppercase tracking-[0.18em] text-cream/40">
+                    /studs-and-cuffs/{a.slug} · {a.line}
+                  </p>
+                </div>
+                <Link
+                  href={`/studs-and-cuffs/${a.slug}`}
+                  target="_blank"
+                  className="flex items-center gap-2 border border-cosmic-line px-3.5 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-cream/60 transition-colors hover:border-gold/50 hover:text-gold"
+                >
+                  <ExternalLink className="size-3" />
+                  <span className="hidden sm:inline">View</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <p className="mt-8 text-center text-[10.5px] uppercase tracking-[0.3em] text-cream/30">

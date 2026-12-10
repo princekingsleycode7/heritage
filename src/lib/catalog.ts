@@ -1,10 +1,14 @@
 import "server-only";
 
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { promises as fs } from "fs";
 import path from "path";
 import { randomUUID } from "crypto";
 import { SEED_PRODUCTS, slugify, type Product } from "./products";
+import {
+  accessoryToRow,
+  readAccessoriesJson,
+} from "./accessories-catalog";
+import { getSupabaseConfig, getSupabaseServerClient } from "./supabase-server";
 
 /**
  * CATALOG DATA LAYER
@@ -33,35 +37,15 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "products.json");
 const UPLOAD_DIR = path.join(process.cwd(), "data", "uploads");
 
-/* ── Supabase client (lazy singleton) ──────────────────── */
+/* ── Supabase client (shared server helper) ────────────── */
 
-let cached: SupabaseClient | null | undefined;
-
-function supabase(): SupabaseClient | null {
-  if (cached !== undefined) return cached;
-  const url =
-    process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_ANON_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) {
-    cached = null;
-    return cached;
-  }
-  try {
-    cached = createClient(url, key, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
-  } catch {
-    cached = null;
-  }
-  return cached;
+function supabase() {
+  return getSupabaseServerClient();
 }
 
 /** Which backend will the catalog use right now? Shown in the admin desk. */
 export function getCatalogSource(): CatalogSource {
-  return supabase() ? "supabase" : "json";
+  return getSupabaseConfig() ? "supabase" : "json";
 }
 
 /* ── Normalisation — fills house defaults so partial products (added via
@@ -392,6 +376,63 @@ export async function deleteProduct(id: string): Promise<boolean> {
   if (next.length === products.length) return false;
   await writeJson(next);
   return true;
+}
+
+export type SyncResult = {
+  productsSynced: number;
+  accessoriesSynced: number;
+  accessoriesSkippedReason?: string;
+};
+
+/**
+ * Push local JSON catalogs (data/products.json + data/accessories.json) into
+ * Supabase when SUPABASE_URL and a Supabase key are present in env.
+ */
+export async function syncJsonToSupabase(): Promise<SyncResult> {
+  const cfg = getSupabaseConfig();
+  const sb = supabase();
+  if (!cfg || !sb) {
+    throw new CatalogError(
+      "Supabase env details are not configured yet. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to .env.local (or your hosting environment) and restart the server to sync."
+    );
+  }
+
+  const products = await readJson();
+  if (products.length > 0) {
+    const rows = products.map((p, i) => ({
+      id: p.id,
+      ...productToPatch(p),
+      position: i + 1,
+    }));
+    const { error } = await sb
+      .from(TABLE)
+      .upsert(rows, { onConflict: "id" });
+    if (error) {
+      throw new CatalogError(`Supabase products sync failed: ${error.message}`);
+    }
+  }
+
+  const accessories = await readAccessoriesJson();
+  let accessoriesSynced = 0;
+  let accessoriesSkippedReason: string | undefined;
+
+  if (accessories.length > 0) {
+    const accRows = accessories.map((a, i) => accessoryToRow(a, i + 1));
+    const { error } = await sb
+      .from("accessories")
+      .upsert(accRows, { onConflict: "id" });
+    if (error) {
+      accessoriesSkippedReason = `Studs & Cuffs table skipped (${error.message}). Run the latest supabase/schema.sql to create public.accessories.`;
+    } else {
+      accessoriesSynced = accessories.length;
+    }
+  }
+
+  return {
+    productsSynced: products.length,
+    accessoriesSynced,
+    accessoriesSkippedReason,
+  };
 }
 
 /** Directory where JSON-mode uploads are stored (served via /api/uploads). */

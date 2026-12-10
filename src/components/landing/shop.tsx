@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, MessageCircle, Package, Plane, ShieldCheck } from "lucide-react";
 import { waProductInquiry } from "@/lib/contact";
 import type { Product } from "@/lib/products";
+import type { Accessory } from "@/lib/accessories";
 import { StudsCuffsShop } from "./studs-cuffs";
 import { GoldMarquee } from "./hero";
 import { Eyebrow, Reveal, Sparkle } from "./ui";
@@ -27,7 +28,13 @@ const SERVICE = [
   },
 ];
 
-export function ShopContent({ products }: { products: Product[] }) {
+export function ShopContent({
+  products,
+  accessories,
+}: {
+  products: Product[];
+  accessories: Accessory[];
+}) {
   return (
     <>
       {/* ── Header ── */}
@@ -175,7 +182,7 @@ export function ShopContent({ products }: { products: Product[] }) {
       </section>
 
       {/* ── Subsidiary brand: Studs and Cuffs ── */}
-      <StudsCuffsShop />
+      <StudsCuffsShop accessories={accessories} />
 
       {/* ── Service notes ── */}
       <section className="bg-cosmic py-20 sm:py-28">

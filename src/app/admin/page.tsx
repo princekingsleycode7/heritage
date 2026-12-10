@@ -5,6 +5,8 @@ import {
   isUsingDefaultPassword,
 } from "@/lib/admin-auth";
 import { getCatalogSource, getProducts } from "@/lib/catalog";
+import { getAccessories } from "@/lib/accessories-catalog";
+import { getSupabaseConfig } from "@/lib/supabase-server";
 import { AdminLogin } from "@/components/admin/admin-login";
 import { AdminDashboard } from "@/components/admin/admin-dashboard";
 
@@ -52,17 +54,21 @@ export default async function AdminPage() {
     );
   }
 
-  const [products, source] = await Promise.all([
+  const [products, accessories, source] = await Promise.all([
     getProducts(),
+    getAccessories(),
     Promise.resolve(getCatalogSource()),
   ]);
+  const supabaseConfigured = Boolean(getSupabaseConfig());
 
   return (
     <main className="relative min-h-svh bg-cosmic text-cream">
       <div aria-hidden className="grain-overlay" />
       <AdminDashboard
         initialProducts={products}
+        initialAccessories={accessories}
         source={source}
+        supabaseConfigured={supabaseConfigured}
         usingDefaultPassword={isUsingDefaultPassword()}
       />
     </main>

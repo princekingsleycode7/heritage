@@ -129,7 +129,7 @@ const FOOTER_COLS = [
     title: "Shop",
     links: [
       { label: "All Crowns", href: "/shop" },
-      { label: "Studs & Cuffs", href: "/shop#studs-and-cuffs" },
+      { label: "Studs & Cuffs", href: "/studs-and-cuffs" },
       { label: "The Drop", href: "/#drop" },
       { label: "The Crown Rack", href: "/#rack" },
       { label: "Lookbook", href: "/#lookbook" },

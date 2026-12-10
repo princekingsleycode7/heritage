@@ -62,10 +62,18 @@ export function ProductDetail({
   product,
   number,
   related,
+  backHref = "/shop",
+  backLabel = "The Register",
+  registerLabel = "The Imperial Register",
+  hrefPrefix = "/shop",
 }: {
   product: Product;
   number: number;
   related: Product[];
+  backHref?: string;
+  backLabel?: string;
+  registerLabel?: string;
+  hrefPrefix?: string;
 }) {
   const [active, setActive] = useState(0);
   const no = String(number).padStart(2, "0");
@@ -91,11 +99,11 @@ export function ProductDetail({
               className="flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-muted-foreground"
             >
               <Link
-                href="/shop"
+                href={backHref}
                 className="flex items-center gap-2 transition-colors hover:text-gold"
               >
                 <ArrowLeft className="size-3" />
-                The Register
+                {backLabel}
               </Link>
               <span aria-hidden className="text-gold/50">/</span>
               <span className="truncate text-cream/70">{product.name}</span>
@@ -164,7 +172,7 @@ export function ProductDetail({
             {/* ── Reservation panel ── */}
             <div className="lg:pt-4">
               <Reveal delay={0.1}>
-                <Eyebrow index={no} label="The Imperial Register" />
+                <Eyebrow index={no} label={registerLabel} />
                 <h1 className="mt-5 font-serif text-[clamp(2.4rem,5vw,4.2rem)] font-medium leading-[0.98] text-cream">
                   {product.name}
                 </h1>
@@ -486,10 +494,10 @@ export function ProductDetail({
                 Enquire about this piece
               </a>
               <Link
-                href="/shop"
+                href={backHref}
                 className="group flex items-center gap-3 border-b border-ink/50 pb-1 text-[12px] font-bold uppercase tracking-[0.3em] text-ink transition-colors hover:border-ink"
               >
-                Back to the Register
+                Back to {backLabel}
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
@@ -501,14 +509,20 @@ export function ProductDetail({
       <section className="bg-cosmic py-24 sm:py-28">
         <div className="mx-auto max-w-[1500px] px-6 sm:px-10">
           <Reveal>
-            <Eyebrow index="06" label="The Register" />
+            <Eyebrow index="06" label={backLabel} />
             <h2 className="mt-5 font-serif text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[1] text-cream">
               Continue <span className="italic text-gold">through the house</span>
             </h2>
           </Reveal>
           <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p, i) => (
-              <ProductCard key={p.id} product={p} index={i} aspect="aspect-[4/5]" />
+              <ProductCard
+                key={p.id}
+                product={p}
+                index={i}
+                aspect="aspect-[4/5]"
+                hrefPrefix={hrefPrefix}
+              />
             ))}
           </div>
         </div>

@@ -149,3 +149,37 @@ values
     6
   )
 on conflict (id) do nothing;
+
+-- ── Accessories table (Studs & Cuffs by Imperial Treasures) ───────────
+create table if not exists public.accessories (
+  id           text primary key,
+  slug         text not null unique,
+  name         text not null,
+  line         text,
+  img          text not null,
+  badge        text,
+  alt          text not null default '',
+  short        text not null default '',
+  opening      text,
+  worlds       jsonb,
+  wear         jsonb,
+  details      jsonb not null default '[]'::jsonb,
+  colors       jsonb,
+  colors_note  text,
+  closing      text,
+  availability text,
+  lead_time    text,
+  gallery      jsonb not null default '[]'::jsonb,
+  position     integer not null default 0,
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+
+create index if not exists accessories_position_idx on public.accessories (position);
+
+alter table public.accessories enable row level security;
+
+drop policy if exists "public read accessories" on public.accessories;
+create policy "public read accessories"
+  on public.accessories for select
+  using (true);

@@ -9,9 +9,13 @@ import { StudsCuffsTeaser } from "@/components/landing/studs-cuffs";
 import { Join, Footer } from "@/components/landing/footer";
 import { SmoothScroll } from "@/components/landing/smooth-scroll";
 import { getProducts } from "@/lib/catalog";
+import { getAccessories } from "@/lib/accessories-catalog";
 
 export default async function Home() {
-  const products = await getProducts();
+  const [products, accessories] = await Promise.all([
+    getProducts(),
+    getAccessories(),
+  ]);
 
   return (
     <SmoothScroll>
@@ -26,7 +30,7 @@ export default async function Home() {
           <Heritage />
           <Lookbook />
           <CrownRack products={products} />
-          <StudsCuffsTeaser />
+          <StudsCuffsTeaser accessories={accessories} />
           <Voices />
           <Join />
         </main>

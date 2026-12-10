@@ -21,6 +21,8 @@ export function revalidateStorefront() {
   revalidatePath("/");
   revalidatePath("/shop");
   revalidatePath("/shop/[slug]", "page");
+  revalidatePath("/studs-and-cuffs");
+  revalidatePath("/studs-and-cuffs/[slug]", "page");
 }
 
 /** Map catalog errors to clean API responses. */
